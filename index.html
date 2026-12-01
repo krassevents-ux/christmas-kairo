@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas – The Kairo Way</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Playfair+Display:wght@600;700&family=Fraunces:opsz,wght@9..144,800&family=Didact+Gothic&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, festive, a little cheeky — the Krass deck brought to life
+   IDEA: an advent scrapbook — every slide a page you can touch, spotlight and unwrap
+   PICTURE: the decor photos themselves, framed as arches, polaroids and wreath rings
+   COLOUR and TYPE: deck cream #F2E8DB, burgundy #5A1212, terracotta #C4704F, forest + gold; Alex Brush, Playfair, Cormorant, Fraunces
+   LAYOUT: phone-first single column; one "slide" per deck page, decor at the edges */
+:root{color-scheme:light;--bg:#F2E8DB;--paper:#FBF7F1;--ink:#5A1212;--ink2:#661616;--tc:#C4704F;--gr:#2F5A2C;--gold:#D9A441;--red:#B3161E;--shadow:0 16px 34px -14px rgba(70,15,10,.45)}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.script{font-family:"Alex Brush",cursive;font-weight:400;line-height:.95}
+.cap{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance}
+.w{display:inline-block;white-space:nowrap}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;background:#5A1212;display:grid;place-items:center;transition:opacity .9s,visibility .9s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .in{text-align:center;color:#F3E9DC;padding:20px}
+#loader .spin{width:40px;height:40px;margin:22px auto 0;border-radius:50%;border:3px solid rgba(243,233,220,.25);border-top-color:#F3E9DC;border-right-color:#C4704F;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#loader .script{font-size:clamp(38px,7vw,72px)}
+#loader .bar{width:200px;height:4px;margin:18px auto 0;border-radius:4px;background:rgba(243,233,220,.2);overflow:hidden}
+#loader .bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#F3E9DC 0 8px,#C4704F 8px 16px);transition:width .3s}
+
+/* chrome */
+#prog{position:fixed;top:0;left:0;height:5px;width:0;z-index:60;background:repeating-linear-gradient(-45deg,#B3161E 0 10px,#FBF7F1 10px 20px)}
+#dots{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:6px}
+#dots a{position:relative;width:28px;height:28px;display:grid;place-items:center}
+#dots a i{width:10px;height:10px;border-radius:50%;background:rgba(90,18,18,.25);transition:.35s}
+#dots a.on i{background:var(--red);transform:scale(1.35);box-shadow:0 0 0 3px rgba(217,164,65,.6)}
+#dots a span{position:absolute;right:32px;white-space:nowrap;background:var(--ink);color:#F3E9DC;font:700 13px "Cormorant Garamond";letter-spacing:.08em;padding:4px 10px;border-radius:20px;opacity:0;transform:translateX(8px);transition:.25s;pointer-events:none}
+#dots a:hover span{opacity:1;transform:none}
+#dock{position:fixed;right:12px;bottom:12px;z-index:55;display:flex;gap:8px}
+#dock button{width:46px;height:46px;border:0;border-radius:50%;background:var(--ink);color:#F3E9DC;font-size:19px;cursor:pointer;box-shadow:var(--shadow);transition:transform .25s,background .25s;display:grid;place-items:center}
+#dock button[aria-pressed=false]{background:#9a6f62;opacity:.85}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:40}
+.spark{position:fixed;pointer-events:none;z-index:90;width:12px;height:12px;margin:-6px 0 0 -6px;background:radial-gradient(circle,#fff6d6 0 18%,#F2B866 30%,transparent 70%);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:sp 900ms ease-out forwards}
+@keyframes sp{to{transform:translate(var(--dx),var(--dy)) scale(.2) rotate(160deg);opacity:0}}
+
+/* slides + recurring decor */
+.slide{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(104px,14vh,150px) max(6vw,18px) clamp(96px,14vh,160px);overflow:clip;isolation:isolate}
+.slide::before{content:"";position:absolute;right:-10vw;top:-12vw;width:42vw;height:42vw;border-radius:50%;background:rgba(196,112,79,.07);z-index:-1}
+.wrap{max-width:1180px;width:100%;margin:0 auto;position:relative}
+.d{position:absolute;user-select:none;-webkit-user-drag:none;z-index:3}
+.d-garland{top:-4px;left:24%;right:-2vw;display:flex;justify-content:flex-end;pointer-events:none;z-index:4}
+.d-garland img{width:min(30vw,420px);margin-left:-3vw;transform-origin:50% 0;animation:sway 6s ease-in-out infinite;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
+.d-garland img:nth-child(2){animation-delay:-1.5s}.d-garland img:nth-child(3){animation-delay:-3s}
+.d-bells{top:6px;left:6px;width:clamp(84px,11vw,160px);transform-origin:50% 25%;cursor:pointer;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
+.d-bells.jing{animation:ring .9s ease-in-out}
+.d-star{top:clamp(38px,6vh,66px);right:clamp(6px,2vw,30px);width:clamp(52px,8vw,120px);cursor:pointer;transition:transform 1.2s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 4px 10px rgba(217,164,65,.5))}
+.d-tree{left:-3vw;bottom:-1vh;width:clamp(78px,14vw,210px);transform-origin:50% 100%;cursor:pointer;transition:transform .5s,filter .5s}
+.d-gifts{right:-1vw;bottom:-1vh;width:clamp(70px,12vw,180px);cursor:pointer}
+.d-gifts.pop{animation:pop .6s}
+.d-border{left:0;right:0;bottom:0;height:clamp(40px,6.4vw,88px);background:url(a/border.webp) repeat-x bottom left/auto 100%;z-index:2;pointer-events:none}
+.d-seal{width:clamp(56px,7vw,96px);cursor:pointer;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.d-seal.stamp{animation:stamp .55s}
+.wig{transition:transform .35s cubic-bezier(.3,1.6,.5,1);cursor:pointer}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg) translateY(3px)}}
+@keyframes swing{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+@keyframes ring{0%,100%{transform:rotate(0)}15%{transform:rotate(12deg)}35%{transform:rotate(-10deg)}55%{transform:rotate(7deg)}75%{transform:rotate(-4deg)}}
+@keyframes pop{30%{transform:scale(1.18,.86)}60%{transform:scale(.94,1.1) translateY(-16px)}}
+@keyframes stamp{0%{transform:scale(1.8) rotate(-20deg);opacity:.4}60%{transform:scale(.9)}100%{transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+
+/* titles */
+.ttl{font-size:clamp(30px,4.6vw,58px);margin:0 auto clamp(20px,4vh,38px);max-width:min(100%,calc(100% - 2*clamp(70px,10vw,150px)));text-align:center;color:var(--ink)}
+.ttl .ch,.end h2 .ch{display:inline-block;opacity:0;transform:translateY(40px) rotate(8deg);transition:transform .7s cubic-bezier(.2,.9,.3,1.3),opacity .5s;transition-delay:calc(var(--i)*28ms)}
+.ttl.in .ch,.end h2.in .ch{opacity:1;transform:none}
+.tag{font:700 clamp(13px,1.3vw,17px)/1.3 "Cormorant Garamond";letter-spacing:.16em;color:var(--ink);text-align:center;margin:20px 0 0}
+
+/* photo frames */
+.pw{position:relative}
+.ph{position:relative;margin:0;cursor:zoom-in;transform:rotate(var(--r,0deg));transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s;box-shadow:var(--shadow);background:var(--paper);z-index:2}
+.ph .im{position:relative;overflow:hidden;height:100%;border-radius:inherit}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);transform:scale(var(--z,1));transform-origin:var(--pos,50% 50%)}
+.pol{padding:10px 10px 12px;background:var(--paper)}
+.tape::before{content:"";position:absolute;top:-13px;left:50%;width:90px;height:26px;margin-left:-45px;background:rgba(217,195,164,.88);transform:rotate(-3deg);z-index:5}
+.arch{border-radius:999px 999px 14px 14px;background:transparent}
+.arch::after{content:"";position:absolute;inset:-12px -12px -12px 12px;border:1.5px solid var(--tc);border-radius:999px 999px 14px 14px;z-index:-1;pointer-events:none;transition:transform .6s}
+.ringf{border-radius:50%;padding:6px;background:var(--paper);outline:5px solid var(--gr)}
+.ringf .im{border-radius:50%}
+.ph .gl{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,240,200,.35),transparent 45%);opacity:0;transition:opacity .4s;mix-blend-mode:soft-light;z-index:3}
+@media (hover:hover) and (pointer:fine){
+ .ph:hover{z-index:20;transform:perspective(1000px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) scale(var(--pz,1.05));box-shadow:0 34px 60px -20px rgba(60,10,5,.6),0 0 0 3px rgba(217,164,65,.55)}
+ .ph:hover .gl{opacity:1}
+ .arch:hover::after{transform:translate(10px,8px)}
+ .d-bells:hover{animation:ring .9s ease-in-out}
+ .d-star:hover{transform:rotate(180deg) scale(1.15)}
+ .d-tree:hover{transform:rotate(-3deg) scale(1.05);filter:drop-shadow(0 0 18px rgba(255,214,120,.9))}
+ .d-gifts:hover{transform:rotate(4deg) translateY(-6px)}
+ .d-seal:hover{transform:rotate(-14deg) scale(1.08)}
+ .wig:hover{transform:rotate(var(--wr,-8deg)) scale(1.12)}
+ #dock button:hover{transform:translateY(-3px)}
+}
+
+/* numbered markers + spotlight */
+.nb{position:absolute;z-index:6;width:24px;height:24px;margin:0;padding:0;border:1.5px solid var(--ink);border-radius:50% 50% 50% 0;transform:translate(-2px,-26px) rotate(-45deg);background:var(--paper);cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.35);transition:background .2s,transform .25s}
+.nb b{display:block;transform:rotate(45deg);font:800 12px/21px "Fraunces",serif;color:var(--ink);text-align:center}
+.nb.on{background:var(--ink);border-color:var(--gold);transform:translate(-2px,-30px) rotate(-45deg) scale(1.15)}
+.nb.on b{color:#F8D58A}
+.sl{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(circle at var(--sx,50%) var(--sy,50%),transparent 0 var(--sr,40px),rgba(22,4,4,.66) calc(var(--sr,40px) + 26px))}
+.sl::after{content:"";position:absolute;left:var(--sx,50%);top:var(--sy,50%);width:calc(var(--sr,40px)*2);height:calc(var(--sr,40px)*2);margin:calc(var(--sr,40px)*-1) 0 0 calc(var(--sr,40px)*-1);border:2px solid #F8D58A;border-radius:50%;box-shadow:0 0 18px rgba(248,213,138,.8);animation:breathe 1.6s ease-in-out infinite}
+.spot .sl{opacity:1}
+@keyframes breathe{50%{transform:scale(1.08)}}
+.lg{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.lg button{display:flex;align-items:center;gap:6px;border:1px solid rgba(90,18,18,.25);background:rgba(251,247,241,.75);border-radius:30px;padding:4px 11px 4px 4px;min-height:34px;cursor:pointer;font:700 14px/1.1 "Cormorant Garamond";color:var(--ink);transition:background .2s,color .2s,transform .2s}
+.lg button i{font:800 11px/22px "Fraunces";font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#F3E9DC;text-align:center;flex:none}
+.lg button.on{background:var(--ink);color:#F3E9DC;transform:translateY(-2px)}
+.lg button.on i{background:#F8D58A;color:var(--ink)}
+.note{margin:8px 2px 0;font:italic 500 17px/1.35 "Cormorant Garamond";color:#4a2a22;min-height:1.35em}
+.note b{font-style:normal;font-weight:700;color:var(--ink)}
+
+/* reveal */
+.rv{opacity:0;transform:translate(var(--tx,0),var(--ty,50px)) scale(var(--ts,.97));transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.85,.25,1.1);transition-delay:var(--dl,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(24px,4vw,60px);align-items:center}
+.hero h1{font-size:clamp(56px,8vw,120px);margin:0;color:var(--ink);text-align:center}
+.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(.4em) scale(.6);filter:blur(6px);transition:all .8s cubic-bezier(.2,.9,.3,1.25);transition-delay:calc(.25s + var(--i)*55ms)}
+.ready .hero h1 .ch{opacity:1;transform:none;filter:none}
+.hero .kick{font:700 clamp(15px,1.7vw,22px)/1.35 "Playfair Display";color:var(--tc);letter-spacing:.06em;margin:20px 0 0;text-align:center}
+.hero .cover{aspect-ratio:1.18;max-width:620px;margin-left:auto}
+.hero .sleigh{position:absolute;left:-2%;bottom:6%;width:min(30vw,380px);z-index:5;cursor:pointer;filter:drop-shadow(0 10px 12px rgba(0,0,0,.2))}
+.hero .sleigh.fly{animation:fly 7s cubic-bezier(.45,.05,.55,.95)}
+@keyframes fly{0%{transform:none}35%{transform:translate(120vw,-40vh) rotate(-8deg)}35.01%{transform:translate(-120vw,-10vh) rotate(-8deg)}100%{transform:none}}
+.seal1{position:absolute;right:14%;bottom:-6%;z-index:6}
+.cue{display:flex;flex-direction:column;align-items:center;gap:4px;margin:26px auto 0;font:700 13px "Cormorant Garamond";letter-spacing:.26em;color:var(--ink);text-decoration:none;position:relative;z-index:5}
+.cue i{width:2px;height:30px;background:linear-gradient(var(--red),transparent);animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* visual identity */
+.vi .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.vi h2{font-size:clamp(54px,7vw,100px);margin:0 0 20px;color:var(--ink);text-align:center}
+.vi ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.vi li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 14px;border-radius:16px;transition:background .35s,transform .35s}
+.vi li svg{width:40px;height:40px}
+.vi h3{font:700 16px "Playfair Display";letter-spacing:.06em;margin:2px 0 3px;color:var(--ink2)}
+.vi p{font:italic 500 17px/1.4 "Cormorant Garamond";margin:0;color:var(--ink2)}
+.tex{display:flex;gap:8px;height:clamp(220px,40vh,370px)}
+.tex button{flex:1;position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;cursor:pointer;background-size:cover;background-position:center;transition:flex .7s cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow)}
+.tex button.on{flex:2.6}
+.tex button span{position:absolute;left:10px;bottom:10px;right:10px;text-align:left;color:#FBF7F1;font:700 14px/1.2 "Playfair Display";text-shadow:0 2px 8px rgba(0,0,0,.7);opacity:0;transition:.4s .1s}
+.tex button.on span{opacity:1}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.chip{height:clamp(62px,10vh,100px);border:0;border-radius:12px;cursor:pointer;position:relative;background:none;padding:0}
+.chip .f,.chip .b{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;transition:transform .7s cubic-bezier(.3,1.4,.5,1);box-shadow:var(--shadow)}
+.chip .b{transform:rotateY(180deg);background:var(--paper);display:grid;place-items:center;font:700 14px/1.15 "Cormorant Garamond";color:var(--ink);padding:4px;text-align:center}
+.chip.on .f{transform:rotateY(-180deg)}.chip.on .b{transform:rotateY(0)}
+
+/* mood clothesline */
+.mline{position:relative;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 0 30px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.mline::-webkit-scrollbar{display:none}
+.mtrack{position:relative;min-width:760px;height:clamp(250px,30vw,330px)}
+.mtrack svg{position:absolute;left:0;top:0;width:100%;height:100px;overflow:visible}
+.mtrack svg path{fill:none;stroke:#7a4a32;stroke-width:2}
+.mp{position:absolute;width:17%;transform-origin:50% -8px;animation:swing2 5s ease-in-out infinite;scroll-snap-align:center}
+.mp:nth-of-type(2){animation-delay:-1s}.mp:nth-of-type(3){animation-delay:-2.2s}.mp:nth-of-type(4){animation-delay:-3.1s}.mp:nth-of-type(5){animation-delay:-4s}
+.mp .ph{--pz:1.12}
+.mp .clip{position:absolute;left:50%;top:-14px;width:12px;height:30px;margin-left:-6px;background:linear-gradient(#b88456,#7c4f2c);border-radius:3px;z-index:6;box-shadow:0 2px 3px rgba(0,0,0,.25)}
+@keyframes swing2{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.mood-side{display:flex;justify-content:space-between;align-items:flex-end;margin-top:-6px}
+.mood-side img{width:clamp(52px,6vw,78px)}
+.swipe{display:none;font:700 12px "Cormorant Garamond";letter-spacing:.2em;color:var(--tc);text-align:center}
+
+/* rows */
+.row{display:flex;gap:clamp(18px,3vw,44px);align-items:flex-start;justify-content:center}
+.cheese{border:0;cursor:pointer;background:#B7553A;color:#FBF7F1;font:800 clamp(17px,1.6vw,21px) "Fraunces",serif;padding:14px 26px;border-radius:999px;transform:rotate(-5deg);box-shadow:0 10px 20px -8px rgba(0,0,0,.5);transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.cheese:hover{transform:rotate(3deg) scale(1.1)}
+#flash{position:fixed;inset:0;background:#fff;z-index:95;opacity:0;pointer-events:none}
+#flash.go{animation:flash .7s ease-out}
+@keyframes flash{0%{opacity:0}8%{opacity:.95}100%{opacity:0}}
+#confetti{position:fixed;inset:0;z-index:94;pointer-events:none}
+
+/* postcard */
+#card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:98;width:min(78vw,360px,calc(84svh*9/16));aspect-ratio:9/16;margin:0;perspective:1400px;touch-action:none;cursor:grab;visibility:hidden}
+#card.show{visibility:visible;animation:cardin .8s cubic-bezier(.2,.9,.3,1.2)}
+#card.drag{cursor:grabbing}
+@keyframes cardin{from{transform:translate(-50%,-50%) translateY(60vh) rotate(25deg) scale(.6)}}
+#card .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.2,.5,1)}
+#card.flip .inner{transform:rotateY(180deg)}
+#card .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -10px rgba(40,5,0,.6);background:#FBF7F1}
+#card .front img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+#card .front .gr{position:absolute;left:0;right:0;bottom:0;padding:60px 16px 18px;background:linear-gradient(transparent,rgba(40,5,5,.88));color:#F3E9DC;font-size:clamp(36px,10vw,52px);text-align:center}
+#card .back{transform:rotateY(180deg);display:grid;grid-template-rows:1.15fr 1fr;padding:22px 20px;gap:16px;background:#FBF7F1 repeating-linear-gradient(-45deg,transparent 0 14px,rgba(179,22,30,.05) 14px 28px)}
+#card .back .msg{border-bottom:1.5px dashed rgba(90,18,18,.35);padding-bottom:14px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+#card .back .msg .script{font-size:clamp(32px,6vw,46px);color:var(--ink)}
+#card .back .msg p{margin:8px 0 0;font:italic 600 clamp(15px,2.6vw,19px)/1.35 "Cormorant Garamond";color:#4a2a22}
+#card .back .ad{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding-bottom:6px}
+#card .back .ad .stp{position:absolute;right:0;top:0;width:24%;transform:rotate(6deg)}
+#card .back .ad .pm{position:absolute;right:18%;top:10%;width:24%;opacity:.9;transform:rotate(-12deg)}
+#card .back .ad i{display:block;border-bottom:1.5px solid rgba(90,18,18,.4);height:22px;font:italic 600 clamp(14px,2.4vw,18px) "Cormorant Garamond";color:var(--ink)}
+#card .tools{position:absolute;right:-6px;top:-18px;display:flex;gap:6px;z-index:5}
+#card .tools button{width:40px;height:40px;border-radius:50%;border:0;background:#5A1212;color:#F3E9DC;font-size:17px;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+
+/* touchpoints */
+.tp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);padding-top:34px}
+.tp .ringf{position:absolute;width:40%;aspect-ratio:1;top:-34px;z-index:7}
+.tp .ringf.l{left:-14px}.tp .ringf.r{right:-14px}
+
+/* christmas run trail */
+.trail{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(40px,7vh,70px) clamp(18px,3vw,40px);padding:10px 0 20px}
+.trail svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0;pointer-events:none}
+.trail .base{fill:none;stroke:rgba(90,18,18,.28);stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round}
+.trail .done{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round}
+.stop{position:relative;z-index:2;text-align:center}
+.stop .ph{aspect-ratio:4/3;--pz:1.08}
+.stop .num{position:absolute;left:-10px;top:-12px;z-index:8;width:36px;height:36px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);color:var(--ink);font:800 16px/32px "Fraunces";transition:background .4s,color .4s,transform .4s cubic-bezier(.3,1.7,.5,1)}
+.stop.lit .num{background:var(--red);border-color:var(--gold);color:#FBF7F1;transform:scale(1.15)}
+.stop .lb2{display:block;margin-top:10px;font:700 clamp(12px,1.1vw,14px)/1.25 "Playfair Display";letter-spacing:.04em;color:var(--ink);text-decoration:none}
+.stop .lb2:hover{color:var(--red)}
+.s1{grid-area:1/1}.s2{grid-area:1/2}.s3{grid-area:1/3}.s4{grid-area:1/4}.s5{grid-area:2/4}.s6{grid-area:2/3}.s7{grid-area:2/2}.s8{grid-area:2/1}
+.s2,.s4,.s6,.s8{margin-top:26px}
+.trail .gb{position:absolute;z-index:6;width:clamp(44px,4.6vw,64px);margin:-38px 0 0 -24px;left:0;top:0;cursor:pointer;pointer-events:auto}
+.trail .gb img{animation:waddle .5s ease-in-out infinite}
+@keyframes waddle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-5px)}}
+
+/* closing */
+.end{background:#5A1212;color:#F3E9DC}
+.end::before{background:rgba(196,112,79,.12)}
+.end .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.end h2{font:800 clamp(50px,7.4vw,108px)/1 "Fraunces",serif;margin:0;color:#F3E9DC;text-wrap:balance;text-align:center}
+.end .ty{font:700 clamp(19px,2.2vw,30px)/1.25 "Cormorant Garamond";color:var(--tc);margin:20px 0 8px;letter-spacing:.04em}
+.end .tel{font:clamp(17px,1.9vw,25px) "Didact Gothic",sans-serif;color:var(--tc);margin:0;text-align:center}
+.end .ty{text-align:center}.end .mascots{margin-left:auto;margin-right:auto}
+.end .tel a{color:inherit;text-decoration:none;border-bottom:1px dashed rgba(196,112,79,.6)}
+.end .mascots{width:min(56vw,300px);margin-top:24px;animation:bob 3s ease-in-out infinite;cursor:pointer;filter:invert(1) sepia(.4) brightness(1.1)}
+.end .ph{aspect-ratio:3/3.3;--pos:72% 50%}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:110;background:rgba(40,6,6,.92);backdrop-filter:blur(8px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.lb.open{opacity:1;visibility:visible}
+.lb header{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;color:#F3E9DC;gap:12px}
+.lb header b{font:700 clamp(17px,2vw,24px)/1.15 "Playfair Display"}
+.lb header span{font:700 13px "Cormorant Garamond";letter-spacing:.12em;opacity:.8}
+.lb .stage{position:relative;display:grid;place-items:center;padding:0 clamp(10px,6vw,80px);min-height:0}
+.lb .frame{position:relative;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb .frame .im{overflow:visible}.lb .frame img{border-radius:8px}.lb .sl{border-radius:8px}
+.lb .frame img{width:100%;height:100%;object-fit:contain;display:block}
+.lb .nav{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:0;background:#F3E9DC;color:#5A1212;font-size:24px;cursor:pointer;z-index:8}
+.lb .prev{left:10px}.lb .next{right:10px}
+.lb .x{width:44px;height:44px;border-radius:50%;border:0;background:#F3E9DC;color:#5A1212;font-size:20px;cursor:pointer;flex:none}
+.lb footer{padding:10px 14px 16px;color:#F3E9DC}
+.lb .lg{margin:0;justify-content:center}
+.lb .lg button{background:transparent;color:#F3E9DC;border-color:rgba(243,233,220,.4)}
+.lb .lg button i{background:#F3E9DC;color:#5A1212}
+.lb .lg button.on{background:#F3E9DC;color:#5A1212}
+.lb .lg button.on i{background:#B3161E;color:#fff}
+.lb .note{color:#F3E9DC;text-align:center}
+.lb .note b{color:#F8D58A}
+.lb.clean .nb,.lb.clean .lg,.lb.clean .sl{display:none}
+.lb .frame{cursor:pointer}
+
+/* ---------- tablet / phone ---------- */
+@media (max-width:900px){
+ #dots{display:none}
+ .hero .wrap,.vi .wrap,.end .wrap{grid-template-columns:minmax(0,1fr)}
+ .hero .cover{margin:0 auto;width:100%}
+ .row{flex-direction:column;align-items:stretch}
+ .row>.pw{width:100%;max-width:560px;margin:0 auto}
+ .trail{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 22px}
+ .s1{grid-area:1/1}.s2{grid-area:1/2}.s3{grid-area:2/2}.s4{grid-area:2/1}.s5{grid-area:3/1}.s6{grid-area:3/2}.s7{grid-area:4/2}.s8{grid-area:4/1}
+ .s2,.s4,.s6,.s8{margin-top:0}.s2,.s3,.s6,.s7{margin-top:22px}
+ .tp{grid-template-columns:minmax(0,1fr);max-width:440px;margin:0 auto;gap:44px}
+ .tp .ringf{width:34%}
+}
+@media (max-width:600px){
+ .slide{padding:100px 18px 96px;min-height:auto}
+ .slide.hero{min-height:100svh}
+ .ttl{margin:0 auto 22px;max-width:100%;font-size:clamp(27px,8vw,34px)}
+ .d-garland{left:30%}
+ .d-garland img{width:46vw;margin-left:-8vw}
+ .hero h1{font-size:clamp(52px,15vw,70px);text-align:center}
+ .hero .kick{text-align:center;font-size:14px}
+ .hero .sleigh{position:relative;left:auto;bottom:auto;width:62vw;margin:18px auto 0}
+ .seal1{right:6%;bottom:-8%}
+ .vi h2{text-align:center}
+ .vi li{padding:10px 4px}
+ .tex{height:200px}
+ .chips{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .chip .b{font-size:12px}
+ .mtrack{min-width:860px;height:235px}
+ .swipe{display:block}
+ .tag{text-align:center}
+ .lg button{font-size:13.5px}
+ .end h2{text-align:center}.end .ty,.end .tel{text-align:center}
+ .end .mascots{margin:20px auto 0}
+ .lb .stage{padding:0 8px}
+ .lb .nav{width:40px;height:40px;margin-top:-20px;background:rgba(243,233,220,.9)}
+ .lb .lg{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:4px;scrollbar-width:none}
+ .lb .lg li,.lb .lg button{flex:none}
+ #dock{bottom:10px;right:10px}
+ #dock button{width:42px;height:42px;font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}#snow{display:none}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="in"><div class="script">Christmas- The Kairo Way</div><div class="spin" aria-label="Loading"></div><div class="bar"><i id="lbar"></i></div></div></div>
+<div id="prog"></div>
+<nav id="dots" aria-label="Sections"></nav>
+<div id="dock"><button id="bSound" aria-pressed="true" aria-label="Sound" title="Sound">♪</button><button id="bSnow" aria-pressed="true" aria-label="Snow" title="Snow">❄</button></div>
+<canvas id="snow"></canvas><canvas id="confetti"></canvas><div id="flash"></div>
+
+<main>
+<!-- 1 COVER -->
+<section class="slide hero" id="home" data-name="Christmas- The Kairo Way">
+ <div class="wrap">
+  <div>
+   <h1 class="script sp">Christmas- The Kairo<br>Way</h1>
+   <p class="kick rv" style="--dl:.9s">CHRISTMAS DECOR CONCEPT<br>BY KRASS EVENTS &amp; CO.</p>
+  </div>
+  <div style="position:relative">
+   <figure class="ph arch cover rv" data-img="cover" style="--ts:.85;--dl:.4s;--pz:1.03"><div class="im"><img src="a/cover.webp" alt="Kairo facade dressed for Christmas"></div></figure>
+   <img class="d d-seal seal1 rv" src="a/seal.webp" alt="" style="--dl:1.3s">
+  </div>
+ </div>
+ <img class="d sleigh" src="a/sleigh.webp" alt="Santa's sleigh — tap to send it flying">
+ <a class="cue" href="#identity">SCROLL FOR DETAILS<i></i></a>
+</section>
+
+<!-- 2 VISUAL IDENTITY -->
+<section class="slide vi" id="identity" data-name="Visual Identity">
+ <div class="wrap">
+  <div>
+   <h2 class="script rv">Visual Identity</h2>
+   <ul>
+    <li class="rv" style="--dl:.1s"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v6" stroke="#5A1212" stroke-width="2"/><rect x="20" y="9" width="8" height="5" rx="1" fill="#D9A441"/><circle cx="24" cy="28" r="14" fill="#B3161E"/><path d="M12 25c8 4 16 4 24 0" stroke="#F3E9DC" stroke-width="2" fill="none"/></svg><div><h3>DESIGN DIRECTION</h3><p>A festive visual language inspired by the warmth and nostalgia of Christmas, blending rich textures, classic patterns and playful festive elements.</p></div></li>
+    <li class="rv" style="--dl:.2s"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="18" r="10" fill="#5A1212"/><circle cx="31" cy="18" r="10" fill="#2F5A2C" opacity=".9"/><circle cx="24" cy="31" r="10" fill="#B3161E" opacity=".9"/><circle cx="24" cy="23" r="4" fill="#D9A441"/></svg><div><h3>COLOUR STORY</h3><p>Deep burgundy, forest green and Christmas red form the foundation, balanced with champagne gold and reflective silver accents.</p></div></li>
+    <li class="rv" style="--dl:.3s"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="6" fill="#B3161E"/><path d="M6 18h36M6 30h36M18 6v36M30 6v36" stroke="#2F5A2C" stroke-width="4"/><path d="M6 24h36M24 6v36" stroke="#F3E9DC" stroke-width="1.5"/></svg><div><h3>TEXTURES &amp; ELEMENTS</h3><p>Velvet drapes, evergreen foliage, tartan patterns, metallic ornaments and mirrored disco textures bring depth and character to the experience.</p></div></li>
+    <li class="rv" style="--dl:.4s"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 10 26h7L8 40h32l-9-14h7z" fill="#2F5A2C"/><rect x="21" y="40" width="6" height="6" fill="#8B5E3C"/><circle cx="24" cy="4" r="3" fill="#D9A441"/><circle cx="19" cy="22" r="2" fill="#B3161E"/><circle cx="29" cy="32" r="2" fill="#B3161E"/></svg><div><h3>OVERALL MOOD</h3><p>Warm • Festive • Nostalgic • Luxurious • Playful</p></div></li>
+   </ul>
+  </div>
+  <div class="rv" style="--dl:.25s">
+   <div class="tex">
+    <button class="on" style="background-image:url(a/tex-velvet.webp)"><span>Velvet drapes</span></button>
+    <button style="background-image:url(a/tex-foliage.webp)"><span>Evergreen foliage</span></button>
+    <button style="background-image:url(a/tex-tartan.webp)"><span>Tartan patterns</span></button>
+    <button style="background-image:url(a/tex-disco.webp)"><span>Mirrored disco</span></button>
+   </div>
+   <div class="chips">
+    <button class="chip"><span class="f" style="background:#4A0306"></span><span class="b">Deep burgundy</span></button>
+    <button class="chip"><span class="f" style="background:#1E4D2B"></span><span class="b">Forest green</span></button>
+    <button class="chip"><span class="f" style="background:#B3161E"></span><span class="b">Christmas red</span></button>
+    <button class="chip"><span class="f" style="background:url(a/tex-mirror.webp) center/cover"></span><span class="b">Reflective silver</span></button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 THE MOOD — polaroids on a string -->
+<section class="slide" id="mood" data-name="The Mood">
+ <div class="wrap">
+  <h2 class="cap ttl sp">THE MOOD</h2>
+  <div class="mline rv">
+   <div class="mtrack">
+    <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 8 Q 500 128 1020 8"/></svg>
+    <div class="mp" style="left:2%;top:13px"><span class="clip"></span><figure class="ph pol" data-img="mood2" style="aspect-ratio:1;--r:-3deg"><div class="im"><img src="a/mood2.webp" alt="Velvet swags and disco ball under the pergola"></div></figure></div>
+    <div class="mp" style="left:22%;top:30px"><span class="clip"></span><figure class="ph pol" data-img="mood4" style="aspect-ratio:1;--r:2deg;--pos:66% 50%"><div class="im"><img src="a/mood4.webp" alt="Disco snowman and velvet bow by the monolith"></div></figure></div>
+    <div class="mp" style="left:41.5%;top:36px"><span class="clip"></span><figure class="ph pol" data-img="facade" style="aspect-ratio:1;--r:-1.5deg;--pos:28% 40%"><div class="im"><img src="a/facade.webp" alt="Velvet bow and garland at the entrance"></div></figure></div>
+    <div class="mp" style="left:61%;top:30px"><span class="clip"></span><figure class="ph pol" data-img="mood3" style="aspect-ratio:1;--r:3deg;--pos:50% 40%"><div class="im"><img src="a/mood3.webp" alt="Gold mirror with velvet bow and cedar garland"></div></figure></div>
+    <div class="mp" style="left:80%;top:13px"><span class="clip"></span><figure class="ph pol" data-img="seat2" style="aspect-ratio:1;--r:-2deg"><div class="im"><img src="a/seat2.webp" alt="Tartan table with plush Santa"></div></figure></div>
+   </div>
+  </div>
+  <p class="swipe">← SWIPE →</p>
+  <div class="mood-side">
+   <img class="wig" src="a/letterbox.webp" alt="Letters to Santa postbox" draggable="false" style="--wr:-8deg">
+   <img class="wig" src="a/stamp-candy.webp" alt="Candy-cane stamp" draggable="false" style="--wr:10deg;width:clamp(40px,4.4vw,58px)">
+  </div>
+ </div>
+</section>
+
+<!-- 4 FACADE -->
+<section class="slide" id="facade" data-name="First Hello">
+ <div class="wrap">
+  <h2 class="cap ttl sp">First Hello:  The Facade</h2>
+  <div class="pw" style="max-width:1000px;margin:0 auto">
+   <figure class="ph pol rv" data-img="facade" data-hs="facade" style="aspect-ratio:1672/941;--pz:1.03"><div class="im"><img src="a/facade.webp" alt="Kairo facade at night with garlands, velvet bow and gifts"></div></figure>
+  </div>
+  <p class="tag rv">A WARM FIRST HELLO</p>
+ </div>
+</section>
+
+<!-- 5 PERGOLA -->
+<section class="slide" id="pergola" data-name="Pergola Ceiling">
+ <div class="wrap">
+  <h2 class="cap ttl sp">PERGOLA CEILING: THE CHARM</h2>
+  <div class="row">
+   <div class="pw" style="flex:1.4"><figure class="ph pol rv" data-img="pergola1" data-hs="pergola1" style="aspect-ratio:1171/659;--r:-1.5deg"><div class="im"><img src="a/pergola1.webp" alt="Pergola seating under velvet swags and hanging gifts"></div></figure></div>
+   <div class="pw" style="flex:1"><figure class="ph pol rv" data-img="pergola2" data-hs="pergola2" style="aspect-ratio:1;--r:1.5deg;--dl:.15s"><div class="im"><img src="a/pergola2.webp" alt="Disco ball, gifts and velvet in the pergola"></div></figure></div>
+  </div>
+  <p class="tag rv" style="text-align:center">CLAY, LIGHT AND A LITTLE MAGIC UNDER THE PERGOLA</p>
+ </div>
+</section>
+
+<!-- 6 FACADE OUTERS -->
+<section class="slide" id="outers" data-name="The Facade Outers">
+ <div class="wrap">
+  <h2 class="cap ttl sp">THE FACADE OUTERS</h2>
+  <div class="row">
+   <div class="pw" style="flex:1"><figure class="ph pol tape rv" data-img="outer1" data-hs="outer1" style="aspect-ratio:1014/761;--r:-1.5deg"><div class="im"><img src="a/outer1.webp" alt="Terracotta wall with wreath, garland and ornaments"></div></figure></div>
+   <div class="pw" style="flex:1.2"><figure class="ph pol tape rv" data-img="outer2" data-hs="outer2" style="aspect-ratio:1170/659;--r:1.5deg;--dl:.15s"><div class="im"><img src="a/outer2.webp" alt="Side facade with garland, bows and wreath"></div></figure></div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 COUNTER -->
+<section class="slide" id="counter" data-name="Counter & Shelves">
+ <div class="wrap">
+  <h2 class="cap ttl sp">INTERIOR COUNTER &amp; SHELVES</h2>
+  <div class="row">
+   <div class="pw" style="flex:1.5"><figure class="ph pol rv" data-img="counter" data-hs="counter" style="aspect-ratio:1337/753"><div class="im"><img src="a/counter.webp" alt="Counter with garland, Santa and snowman on the shelves"></div></figure></div>
+   <div class="pw" style="flex:1"><figure class="ph arch rv" data-img="counter" data-hs="counter" style="aspect-ratio:3/3.4;--pos:40% 50%;--dl:.15s"><div class="im"><img src="a/counter.webp" alt="Arch view of the counter"></div></figure></div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 TOUCHPOINTS -->
+<section class="slide" id="touch" data-name="Interior Touchpoints">
+ <div class="wrap">
+  <h2 class="cap ttl sp">INTERIOR TOUCHPOINTS</h2>
+  <div class="tp">
+   <div class="pw"><figure class="ph pol tape rv" data-img="touch" data-hs="touch" style="aspect-ratio:3/3.3;--r:-2deg;--pos:14% 55%"><div class="im"><img src="a/touch.webp" alt="Coffee station corner"></div></figure>
+    <figure class="ph ringf l rv" data-img="touch" data-hs="touch" style="--pos:17% 32%;--z:3;--dl:.4s"><div class="im"><img src="a/touch.webp" alt="Santa on the shelf"></div></figure></div>
+   <div class="pw"><figure class="ph pol tape rv" data-img="touch" data-hs="touch" style="aspect-ratio:3/3.3;--r:-1deg;--pos:44% 50%;--dl:.12s"><div class="im"><img src="a/touch.webp" alt="Counter garland under the sign"></div></figure></div>
+   <div class="pw"><figure class="ph pol tape rv" data-img="touch" data-hs="touch" style="aspect-ratio:3/3.3;--r:2deg;--pos:80% 55%;--dl:.24s"><div class="im"><img src="a/touch.webp" alt="Paper tree and shelf gifts"></div></figure>
+    <figure class="ph ringf r rv" data-img="touch" data-hs="touch" style="--pos:72% 25%;--z:3;--dl:.5s"><div class="im"><img src="a/touch.webp" alt="Snowman and gift boxes on the shelf"></div></figure></div>
+  </div>
+ </div>
+</section>
+
+<!-- 9 LIVING TREE -->
+<section class="slide" id="tree" data-name="The Living Christmas Tree">
+ <div class="wrap">
+  <h2 class="cap ttl sp">THE LIVING<br>CHRISTMAS TREE</h2>
+  <div class="row">
+   <div class="pw" style="flex:1"><figure class="ph arch rv" data-img="livingtree" data-hs="livingtree" style="aspect-ratio:3/3.3;--pos:72% 50%"><div class="im"><img src="a/livingtree.webp" alt="Living Christmas tree with velvet ribbon and gifts"></div></figure></div>
+   <div class="pw" style="flex:1.2"><figure class="ph pol tape rv" data-img="livingtree" data-hs="livingtree" style="aspect-ratio:1672/941;--r:-2deg;--dl:.2s"><div class="im"><img src="a/livingtree.webp" alt="Facade corner with the living tree"></div></figure>
+    <img class="d d-seal" src="a/seal.webp" alt="" style="right:-10px;top:-30px;width:clamp(48px,5vw,72px);z-index:8"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 10 PHOTOBOOTH -->
+<section class="slide" id="booth" data-name="Photobooth">
+ <div class="wrap">
+  <h2 class="cap ttl sp">PHOTOBOOTH</h2>
+  <div class="row">
+   <div class="pw" style="flex:1;max-width:430px"><figure class="ph arch rv shake" data-img="booth1" data-hs="booth1" style="aspect-ratio:761/1014"><div class="im"><img src="a/booth1.webp" alt="Velvet-draped arch reading Welcome To Kairo"></div></figure></div>
+   <div class="pw" style="flex:1;max-width:400px"><figure class="ph pol rv shake" data-img="booth2" data-hs="booth2" style="aspect-ratio:717/1076;--r:2deg;--dl:.15s"><div class="im"><img src="a/booth2.webp" alt="Garlanded frame photobooth with velvet drape"></div></figure>
+    <img class="d wig" src="a/envelopes.webp" alt="" style="right:-18px;top:-36px;width:clamp(70px,8vw,110px);z-index:8" draggable="false"></div>
+  </div>
+  <div style="text-align:center;margin-top:30px"><button class="cheese" id="cheese">SAY CHEESE!</button></div>
+ </div>
+</section>
+
+<!-- 11 OUTDOOR SEATING -->
+<section class="slide" id="seating" data-name="Outdoor Seating Decor">
+ <div class="wrap">
+  <h2 class="cap ttl sp">OUTDOOR SEATING DECOR</h2>
+  <div class="row">
+   <div class="pw" style="flex:1.2"><figure class="ph pol rv" data-img="seat1" data-hs="seat1" style="aspect-ratio:1338/753;--r:-1.5deg"><div class="im"><img src="a/seat1.webp" alt="Outdoor seating with disco snowman and velvet drapes"></div></figure></div>
+   <div class="pw" style="flex:.85"><figure class="ph arch rv" data-img="seat2" data-hs="seat2" style="aspect-ratio:3/3.5;--pos:55% 50%;--dl:.12s"><div class="im"><img src="a/seat2.webp" alt="Tartan table with plush Santa and reindeer"></div></figure></div>
+   <div class="pw" style="flex:1.2"><figure class="ph pol rv" data-img="seat3" data-hs="seat3" style="aspect-ratio:1170/659;--r:1.5deg;--dl:.24s"><div class="im"><img src="a/seat3.webp" alt="Tables with mini trees and pinecones"></div></figure></div>
+  </div>
+  <p class="tag rv" style="color:#6B7A4B;text-align:center">SMALL DETAILS, HELD CLOSE</p>
+ </div>
+</section>
+
+<!-- 12 CHRISTMAS RUN — the whole journey -->
+<section class="slide" id="run" data-name="Kairo’s Christmas Run">
+ <div class="wrap">
+  <h2 class="cap ttl sp">KAIRO’S CHRISTMAS RUN</h2>
+  <div class="trail" id="trail">
+   <svg aria-hidden="true"><path class="base" id="tpBase"/><path class="done" id="tpDone"/></svg>
+   <div class="stop s1"><span class="num">1</span><figure class="ph pol" data-img="facade" data-hs="facade" data-noinl style="--r:-2deg"><div class="im"><img src="a/facade.webp" alt="Entry: the facade"></div></figure><a class="lb2" href="#facade">FIRST HELLO: THE FACADE</a></div>
+   <div class="stop s2"><span class="num">2</span><figure class="ph pol" data-img="outer1" data-hs="outer1" data-noinl style="--r:2deg"><div class="im"><img src="a/outer1.webp" alt="The facade outers"></div></figure><a class="lb2" href="#outers">THE FACADE OUTERS</a></div>
+   <div class="stop s3"><span class="num">3</span><figure class="ph pol" data-img="livingtree" data-hs="livingtree" data-noinl style="--r:-1deg;--pos:72% 50%"><div class="im"><img src="a/livingtree.webp" alt="The living Christmas tree"></div></figure><a class="lb2" href="#tree">THE LIVING CHRISTMAS TREE</a></div>
+   <div class="stop s4"><span class="num">4</span><figure class="ph pol" data-img="booth1" data-hs="booth1" data-noinl style="--r:2deg;--pos:50% 30%"><div class="im"><img src="a/booth1.webp" alt="Photobooth"></div></figure><a class="lb2" href="#booth">PHOTOBOOTH</a></div>
+   <div class="stop s5"><span class="num">5</span><figure class="ph pol" data-img="pergola2" data-hs="pergola2" data-noinl style="--r:-2deg"><div class="im"><img src="a/pergola2.webp" alt="Pergola ceiling"></div></figure><a class="lb2" href="#pergola">PERGOLA CEILING: THE CHARM</a></div>
+   <div class="stop s6"><span class="num">6</span><figure class="ph pol" data-img="seat2" data-hs="seat2" data-noinl style="--r:1.5deg"><div class="im"><img src="a/seat2.webp" alt="Outdoor seating"></div></figure><a class="lb2" href="#seating">OUTDOOR SEATING DECOR</a></div>
+   <div class="stop s7"><span class="num">7</span><figure class="ph pol" data-img="counter" data-hs="counter" data-noinl style="--r:-1.5deg"><div class="im"><img src="a/counter.webp" alt="Interior counter"></div></figure><a class="lb2" href="#counter">INTERIOR COUNTER &amp; SHELVES</a></div>
+   <div class="stop s8"><span class="num">8</span><figure class="ph pol" data-img="touch" data-hs="touch" data-noinl style="--r:2deg;--pos:17% 32%;--z:1.8"><div class="im"><img src="a/touch.webp" alt="Interior touchpoints"></div></figure><a class="lb2" href="#touch">INTERIOR TOUCHPOINTS</a></div>
+   <div class="gb" id="gb" title="Catch me!"><img src="a/gingerbread.webp" alt="Gingerbread man walking the trail"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 13 CLOSING -->
+<section class="slide end" id="end" data-name="Good Food, Merrier Days">
+ <div class="wrap">
+  <div>
+   <h2 class="sp">Good Food,<br>Merrier Days</h2>
+   <p class="ty rv" style="--dl:.4s">THANK YOU,<br>KRASS EVENTS &amp; CO.</p>
+   <p class="tel rv" style="--dl:.55s"><a href="tel:+917534907155">+91 7534907155</a>/ <a href="tel:+919924680500">+91 9924680500</a></p>
+   <img class="mascots" src="a/mascots.webp" alt="Kairo mascots dancing" draggable="false">
+  </div>
+  <figure class="ph arch rv" data-img="closing"><div class="im"><img src="a/closing.webp" alt="Disco snowman, letterbox and velvet drapes outdoors"></div></figure>
+ </div>
+</section>
+</main>
+
+<!-- postcard -->
+<div id="card" role="dialog" aria-label="Postcard from Kairo">
+ <div class="tools"><button id="cFlip" aria-label="Flip postcard" title="Flip">↻</button><button id="cX" aria-label="Close postcard" title="Close">✕</button></div>
+ <div class="inner">
+  <div class="face front"><img src="a/booth2.webp" alt=""><div class="gr script">Merry Christmas!</div></div>
+  <div class="face back">
+   <div class="msg"><div class="script">Greetings from Kairo</div><p>Good food, merrier days and a little magic under the pergola.</p></div>
+   <div class="ad"><img class="stp" src="a/stamp-candy.webp" alt=""><img class="pm" src="a/seal.webp" alt=""><i>To: You</i><i>Kairo Café</i><i>With love, Krass Events &amp; Co.</i></div>
+  </div>
+ </div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+ <header><div><b id="lbT"></b><br><span id="lbN"></span></div><button class="x" id="lbX" aria-label="Close">✕</button></header>
+ <div class="stage" id="lbS"><button class="nav prev" id="lbP" aria-label="Previous photo">‹</button><div class="frame" id="lbF"><div class="im" style="position:relative;width:100%;height:100%"><img id="lbI" alt=""></div></div><button class="nav next" id="lbNx" aria-label="Next photo">›</button></div>
+ <footer><ol class="lg" id="lbL"></ol><p class="note" id="lbNote"></p></footer>
+</div>
+
+<script>
+{
+/* decor element notes: x%, y%, name, note — decor we provide only */
+const HS={
+facade:[[31,32,"Velvet bow swag","An oversized burgundy velvet bow anchors the canopy and spills down the left pillar."],[40,41,"Gold star","An eight-point gold star at the entrance, the first sparkle guests see."],[55,32,"Canopy garland","Evergreen garland with red baubles and warm fairy lights along the awning."],[21,37,"Hanging stockings","Red stockings clipped to the garland for a nostalgic, homely touch."],[64,41,"Climbing Santa","A Santa figure dangling from the garland, the playful wink in the facade."],[79,57,"Candy-stripe tree","A stacked red-and-white tree framing the right side of the doors."],[24,72,"Teddy and lantern","A plush teddy and brass lantern greet guests at the steps."],[79,79,"Gift stack","Wrapped gifts in red, gold and tartan at the base of the stairs."]],
+pergola1:[[55,21,"Velvet swags","Deep burgundy velvet swagged across the whole pergola ceiling."],[55,43,"Disco ball","A mirrored disco ball that throws sparkle onto the tables."],[38,52,"Hanging gift boxes","Kraft and red gift boxes hung at different heights among the vines."],[31,12,"Snowflakes","White snowflake ornaments scattered through the canopy."],[89,36,"Gold baubles","Ribbed gold baubles for the champagne-gold accent."]],
+pergola2:[[66,30,"Velvet swags","Burgundy velvet looped through the pergola beams."],[47,45,"Disco ball","A mirrored disco ball, the reflective silver from the colour story."],[18,40,"Kraft gift box","Cream-and-red gift boxes hanging like ornaments."],[80,30,"Snowflake","White snowflake ornaments in the canopy."],[85,78,"Gold bauble","A ribbed gold bauble for the champagne-gold accent."],[36,11,"Red berries","Clusters of red berries woven into the greenery."]],
+scene:[[75,60,"Disco snowman","A snowman built from mirrored disco balls with a top hat and scarf."],[59,51,"Letters to Santa box","A red postbox where guests can drop letters to Santa."],[85,48,"Velvet drape and bow","A velvet drape with a giant bow cascading down."],[63,70,"Gift parcels","Red-ribboned gift parcels gathered at the base."],[69,40,"Climbing Santa","A small Santa figure climbing up."],[38,22,"Hanging ornaments","Gift boxes, baubles and disco balls hanging overhead."]],
+outer1:[[17,46,"Lit wreath","A full wreath with baubles, fairy lights and a velvet bow."],[76,36,"Santa hat","The mascot gets a Santa hat for a festive cameo."],[50,10,"Snowy garland","A frosted garland with snowflakes and baubles along the wall."],[29,21,"Velvet bows","Burgundy velvet bows hung between the ornaments."],[45,24,"Hanging ornaments","Baubles and gift boxes dropping from the garland."]],
+outer2:[[50,19,"Garland with bows","A lit evergreen garland with velvet bows along the window line."],[38,40,"Board garland","A mini garland with snowflakes framing the board."],[58,55,"Mini wreath","A small wreath hung on the terracotta wall."],[22,30,"Hanging ornaments","Baubles and gift boxes hanging from the garland."]],
+counter:[[41,38,"Counter-top garland","A berry-and-bauble garland running under the sign."],[17,30,"Santa on the shelf","A plush Santa perched among the jars."],[68,20,"Snowman","A small snowman tucked onto the top shelf."],[76,28,"Gift boxes","Wrapped gift boxes styled between the shelf jars."],[58,58,"Paper tree","A white paper tree topped with a red bow."],[33,66,"Lit counter garland","A fairy-lit garland edging the whole service counter."]],
+touch:[[18,32,"Santa on the shelf","A plush Santa perched among the jars."],[41,38,"Counter-top garland","A berry-and-bauble garland running under the sign."],[68,22,"Snowman","A small snowman on the top shelf."],[76,30,"Gift boxes","Wrapped gift boxes styled between the shelf jars."],[58,62,"Paper tree","A white paper tree topped with a red bow."],[30,67,"Lit counter garland","A fairy-lit garland edging the counter."]],
+livingtree:[[72,55,"The living tree","A fully lit tree wrapped in burgundy velvet ribbon."],[72,26,"Star topper","A gold star crowning the tree."],[72,88,"Gifts under the tree","Red and gold parcels on a snowy skirt."],[84,85,"Lanterns","Brass lanterns with candles beside the tree."],[45,18,"Facade garland","The evergreen garland continuing along the facade."]],
+booth1:[[24,42,"Velvet drape","Burgundy velvet thrown over the arch and pooling on the floor."],[48,22,"Welcome mirror","An arched 'Welcome To Kairo' mirror, the photo frame itself."],[80,34,"Festive florals","Evergreen, berries and a red bow on the side table."],[77,47,"Snowman figure","A little snowman beside a pillar candle."],[16,82,"Candles","Red pillar candles in glass at the base."],[80,70,"Velvet table","A side table draped in the same velvet."]],
+booth2:[[50,7,"Frame garland","A lit garland with red baubles along the top of the frame."],[26,36,"Candy canes","Candy canes tucked into the garland."],[48,25,"Welcome sign","'Welcome to Kairo, celebrate the season with us!'"],[64,62,"Velvet drape","A velvet drape falling across the frame."],[50,86,"Floral base","White chrysanthemums and frosted pine at the base."],[29,13,"Red baubles","Glossy red baubles clustered at the corner."]],
+seat1:[[74,62,"Disco snowman","A snowman made of mirrored disco balls."],[58,53,"Letters to Santa box","A red postbox for letters to Santa."],[50,20,"Velvet swags","Velvet draped across the pergola above the seating."],[60,72,"Gift parcels","Ribboned gift parcels gathered on the platform."],[69,40,"Climbing Santa","A Santa figure climbing up."]],
+seat2:[[76,52,"Plush Santa","A life-size plush Santa joining the table."],[33,45,"Plush reindeer","A reindeer plush in a red scarf."],[42,66,"Tartan tablecloth","Red tartan linen, the tartan pattern from the visual identity."],[42,50,"Candle cluster","Glass candle holders with candy canes and pinecones."],[45,35,"Berry centrepiece","Red berries and greenery in a gold vase."]],
+seat3:[[67,80,"Mini trees","Mini frosted trees with pinecones on a brass tray."],[45,52,"Tartan table setting","Tartan cloth with a plush Santa and reindeer."],[64,37,"Letters to Santa box","The red postbox in the background."],[20,8,"Hanging gifts","Gift boxes and baubles hanging from the pergola."]]
+};
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+/* sound */
+let ac=null,soundOn=true;const bS=$('#bSound');
+function ctx(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume().catch(()=>{});return ac}
+const ok=()=>soundOn&&ac&&ac.state==='running';
+function tone(f,t,dur,vol){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.05)}
+function jingle(n=6){if(!ok())return;const t0=ac.currentTime;for(let i=0;i<n;i++){const t=t0+Math.random()*.28,f=1900+Math.random()*1300;tone(f,t,.35,.05);tone(f*2.76,t,.18,.02)}}
+function chime(){if(!ok())return;const t0=ac.currentTime;[1047,1319,1568,2093].forEach((f,i)=>{tone(f,t0+i*.09,.9,.06)})}
+function shutter(){if(!ok())return;const b=ac.createBuffer(1,ac.sampleRate*.12,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=.35;s.buffer=b;s.connect(g).connect(ac.destination);s.start()}
+function pop(){if(!ok())return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(320,t);o.frequency.exponentialRampToValueAtTime(900,t+.12);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.25)}
+addEventListener('pointerdown',ctx,{once:true});addEventListener('keydown',ctx,{once:true});
+bS.addEventListener('click',()=>{soundOn=!soundOn;bS.setAttribute('aria-pressed',soundOn);if(soundOn){ctx();setTimeout(jingle,60)}});
+
+/* sparkles + confetti (declared early) */
+function spark(x,y,dx,dy){const s=document.createElement('span');s.className='spark';s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--dx',dx+'px');s.style.setProperty('--dy',dy+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),950)}
+function burstAt(el,n){if(reduce)return;const r=el.getBoundingClientRect();for(let i=0;i<n;i++)spark(r.left+Math.random()*r.width,r.top+Math.random()*r.height,(Math.random()-.5)*80,(Math.random()-.2)*80)}
+const cc=$('#confetti'),c2=cc.getContext('2d');let bits=[],running=false;
+function rc(){cc.width=innerWidth*devicePixelRatio;cc.height=innerHeight*devicePixelRatio}rc();addEventListener('resize',rc);
+const COLS=['#B3161E','#D9A441','#2F5A2C','#FBF7F1','#C4704F','#F2B866'];
+function confetti(x,y,n){if(reduce)return;const d=devicePixelRatio;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=4+Math.random()*9;bits.push({x:x*d,y:y*d,vx:Math.cos(a)*v*d,vy:(Math.sin(a)*v-6)*d,w:(5+Math.random()*7)*d,h:(3+Math.random()*5)*d,c:COLS[i%6],r:Math.random()*6,vr:(Math.random()-.5)*.4,l:0})}if(!running){running=true;requestAnimationFrame(cf)}}
+function cf(){c2.clearRect(0,0,cc.width,cc.height);bits=bits.filter(b=>b.l<160&&b.y<cc.height+40);bits.forEach(b=>{b.l++;b.vy+=.28*devicePixelRatio;b.vx*=.985;b.x+=b.vx;b.y+=b.vy;b.r+=b.vr;c2.save();c2.translate(b.x,b.y);c2.rotate(b.r);c2.globalAlpha=Math.min(1,(160-b.l)/40);c2.fillStyle=b.c;c2.fillRect(-b.w/2,-b.h/2,b.w,b.h*Math.abs(Math.cos(b.r)));c2.restore()});if(bits.length)requestAnimationFrame(cf);else{running=false;c2.clearRect(0,0,cc.width,cc.height)}}
+
+/* recurring decor */
+$$('.slide').forEach(s=>{
+ const g=document.createElement('div');g.className='d d-garland';g.innerHTML='<img src="a/garland.webp" alt=""><img src="a/garland.webp" alt=""><img src="a/garland.webp" alt="">';s.appendChild(g);
+ const add=(cls,src,alt)=>{const im=document.createElement('img');im.className='d '+cls;im.src=src;im.alt=alt||'';im.draggable=false;s.appendChild(im);return im};
+ add('d-bells','a/bells.webp','Jingle bells');add('d-star','a/star.webp','');add('d-tree','a/tree.webp','');add('d-gifts','a/gifts.webp','Gift stack');
+ const b=document.createElement('div');b.className='d d-border';s.appendChild(b);
+});
+$$('.d-bells').forEach(b=>{b.addEventListener('mouseenter',()=>jingle());b.addEventListener('click',()=>{b.classList.remove('jing');void b.offsetWidth;b.classList.add('jing');jingle(10)})});
+$$('.d-star').forEach(s=>{s.addEventListener('mouseenter',()=>{chime();burstAt(s,12)});s.addEventListener('click',()=>{chime();burstAt(s,14)})});
+$$('.d-tree').forEach(t=>t.addEventListener('mouseenter',()=>burstAt(t,10)));
+$$('.d-gifts').forEach(g=>g.addEventListener('click',e=>{g.classList.remove('pop');void g.offsetWidth;g.classList.add('pop');pop();confetti(e.clientX,e.clientY,80)}));
+$$('.d-seal').forEach(s=>s.addEventListener('click',()=>{s.classList.remove('stamp');void s.offsetWidth;s.classList.add('stamp');pop()}));
+$$('.wig').forEach(w=>w.addEventListener('click',()=>{w.animate({rotate:['0deg','-14deg','10deg','0deg']},{duration:600});pop()}));
+
+/* split titles into letters (kept whole per word) */
+$$('.sp').forEach(el=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(wd=>{if(!wd)return;if(/^\s+$/.test(wd)){f.appendChild(document.createTextNode(' '));return}const w=document.createElement('span');w.className='w';for(const ch of wd){const sp=document.createElement('span');sp.className='ch';sp.style.setProperty('--i',i++);sp.textContent=ch;w.appendChild(sp)}f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(el)});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv,.ttl').forEach(el=>io.observe(el));
+const endIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');setTimeout(()=>{const r=e.target.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,150)},700);endIo.disconnect()}}),{threshold:.4});
+endIo.observe($('.end h2'));
+
+/* dots + progress */
+const slides=$$('.slide'),dots=$('#dots');
+dots.innerHTML=slides.map(s=>`<a href="#${s.id}"><span></span><i></i></a>`).join('');
+$$('#dots a').forEach((a,i)=>a.querySelector('span').textContent=slides[i].dataset.name);
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=slides.indexOf(e.target);$$('#dots a').forEach((a,j)=>a.classList.toggle('on',i===j))}}),{threshold:.45});
+slides.forEach(s=>so.observe(s));
+
+/* texture strips + chips: hover on desktop, tap on phone */
+const tex=$$('.tex button');tex.forEach(b=>{const on=()=>{tex.forEach(x=>x.classList.toggle('on',x===b));jingle(2)};b.addEventListener('mouseenter',on);b.addEventListener('click',on)});
+$$('.chip').forEach(c=>{c.addEventListener('mouseenter',()=>{c.classList.add('on');jingle(2)});c.addEventListener('mouseleave',()=>c.classList.remove('on'));c.addEventListener('click',()=>c.classList.toggle('on'))});
+
+/* ---------- numbered markers with spotlight ---------- */
+function geo(f,img,box){const W=box.clientWidth,H=box.clientHeight,iw=img.naturalWidth,ih=img.naturalHeight;if(!iw||!W)return null;
+ const op=getComputedStyle(img).objectPosition.split(' ').map(v=>parseFloat(v)/100);const px=isNaN(op[0])?.5:op[0],py=isNaN(op[1])?.5:op[1];
+ const z=parseFloat(getComputedStyle(f).getPropertyValue('--z'))||1;const fit=getComputedStyle(img).objectFit;
+ const s=fit==='contain'?Math.min(W/iw,H/ih):Math.max(W/iw,H/ih),rw=iw*s,rh=ih*s,ox=(W-rw)*px,oy=(H-rh)*py;
+ return (x,y)=>{let X=ox+x/100*rw,Y=oy+y/100*rh;X=px*W+(X-px*W)*z;Y=py*H+(Y-py*H)*z;return{X,Y,W,H,vis:X>W*.05&&X<W*.95&&Y>H*.1&&Y<H*.95}}}
+function annotate(f,box,lg,note,all){
+ const img=box.querySelector('img'),list=HS[f.dataset.hs]||[];
+ const run=()=>{const g=geo(f,img,box);if(!g)return;
+  $$('.nb,.sl',box).forEach(n=>n.remove());lg.innerHTML='';
+  const sl=document.createElement('div');sl.className='sl';box.appendChild(sl);
+  let k=0;const items=[];
+  list.forEach(h=>{const p=g(h[0],h[1]);if(!all&&!p.vis)return;k++;
+   const nb=document.createElement('button');nb.className='nb';nb.innerHTML=`<b>${k}</b>`;nb.style.left=p.X+'px';nb.style.top=p.Y+'px';nb.setAttribute('aria-label',`${k}. ${h[2]}`);box.appendChild(nb);
+   const li=document.createElement('li'),bt=document.createElement('button');bt.innerHTML=`<i>${k}</i>`;bt.appendChild(document.createTextNode(h[2]));li.appendChild(bt);lg.appendChild(li);
+   items.push({nb,bt,h,p})});
+  const set=(it)=>{items.forEach(o=>{o.nb.classList.toggle('on',o===it);o.bt.classList.toggle('on',o===it)});
+   if(!it){f.classList.remove('spot');box.classList.remove('spot');note.innerHTML=note.dataset.def||'';return}
+   const r=Math.max(30,Math.min(g(0,0).W,g(0,0).H)*.13);sl.style.setProperty('--sx',it.p.X+'px');sl.style.setProperty('--sy',it.p.Y+'px');sl.style.setProperty('--sr',r+'px');box.classList.add('spot');
+   note.innerHTML='';const b=document.createElement('b');b.textContent=it.bt.querySelector('i').textContent+'. '+it.h[2]+' — ';note.appendChild(b);note.appendChild(document.createTextNode(it.h[3]))};
+  items.forEach(it=>{
+   const hov=e=>{e.stopPropagation();if(!it.bt.classList.contains('on')){set(it);jingle(2)}};
+   const tap=e=>{e.stopPropagation();if(fine){set(it);return}set(it.bt.classList.contains('on')?null:it);jingle(2)};
+   if(fine){it.nb.addEventListener('mouseenter',hov);it.bt.addEventListener('mouseenter',hov)}
+   it.nb.addEventListener('click',tap);it.bt.addEventListener('click',tap)});
+  lg.onmouseleave=()=>{if(fine)set(null)};box.onmouseleave=()=>{if(fine)set(null)};
+  if(!items.length)note.textContent='';
+ };
+ if(img.complete&&img.naturalWidth)run();else img.addEventListener('load',run,{once:true});
+ return run;
+}
+const reruns=[];
+$$('.pw').forEach(pw=>{pw.querySelectorAll(':scope>.ph[data-hs]').forEach(f=>{if(f.classList.contains('ringf'))return;
+ const lg=document.createElement('ol');lg.className='lg';const note=document.createElement('p');note.className='note';
+ pw.appendChild(lg);pw.appendChild(note);const box=f.querySelector('.im');box.classList.add('spotbox');
+ reruns.push(annotate(f,box,lg,note,false))})});
+/* spotlight class lives on the .im box */
+const st=document.createElement('style');st.textContent='.spotbox.spot .sl{opacity:1}';document.head.appendChild(st);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{reruns.forEach(r=>r());drawTrail();if(lb.classList.contains('open'))fitLb()},200)});
+
+/* photo frames: tilt + open */
+const photos=$$('.ph');
+photos.forEach((f,idx)=>{
+ f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','Open photo: '+(f.querySelector('img').alt||''));
+ const gl=document.createElement('span');gl.className='gl';f.querySelector('.im').appendChild(gl);
+ if(fine)f.addEventListener('mousemove',e=>{const r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;f.style.setProperty('--ry',((x-.5)*10).toFixed(2)+'deg');f.style.setProperty('--rx',((.5-y)*8).toFixed(2)+'deg');f.style.setProperty('--gx',(x*100)+'%');f.style.setProperty('--gy',(y*100)+'%')});
+ f.addEventListener('mouseleave',()=>{f.style.setProperty('--rx','0deg');f.style.setProperty('--ry','0deg')});
+ f.addEventListener('click',e=>{if(e.target.closest('.nb'))return;openLb(idx)});
+ f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(idx)}});
+});
+
+/* lightbox */
+const lb=$('#lb'),lbI=$('#lbI'),lbF=$('#lbF'),lbS=$('#lbS'),lbT=$('#lbT'),lbN=$('#lbN'),lbL=$('#lbL'),lbNote=$('#lbNote');
+let cur=0,lastFocus=null,lbRun=null;
+function fitLb(){const ar=lbI.naturalWidth/lbI.naturalHeight;if(!ar)return;const pad=innerWidth<600?16:Math.min(160,innerWidth*.12);const W=lbS.clientWidth-pad,H=lbS.clientHeight-8;let w=W,h=w/ar;if(h>H){h=H;w=h*ar}lbF.style.width=w+'px';lbF.style.height=h+'px';if(lbRun)lbRun()}
+function openLb(i){cur=(i+photos.length)%photos.length;const f=photos[cur],hs=HS[f.dataset.hs]||[];
+ if(!lb.classList.contains('open'))lastFocus=document.activeElement;
+ lbT.textContent=f.closest('.slide').dataset.name;
+ lbN.textContent=`PHOTO ${cur+1} OF ${photos.length}${hs.length?' · '+hs.length+' DECOR ELEMENTS':''}`;
+ lb.classList.add('clean');lbNote.dataset.def=hs.length?'Tap a number to spotlight that piece of decor.':'';lbNote.textContent=hs.length?'Tap the photo to see the decor details.':'';
+ lbF.dataset.hs=f.dataset.hs||'';const box=lbF.querySelector('.im');$$('.nb,.sl',box).forEach(n=>n.remove());lbL.innerHTML='';box.classList.remove('spot');lbRun=null;
+ lbI.onload=()=>{lbRun=hs.length?annotate(lbF,box,lbL,lbNote,true):null;fitLb()};
+ lbI.src=f.querySelector('img').getAttribute('src');lbI.alt=f.querySelector('img').alt;
+ if(lbI.complete&&lbI.naturalWidth)lbI.onload();
+ lb.classList.add('open');document.body.style.overflow='hidden';$('#lbX').focus({preventScroll:true});jingle(3)}
+lbF.querySelector('.im').classList.add('spotbox');
+function closeLb(){lb.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus({preventScroll:true})}
+$('#lbX').addEventListener('click',closeLb);
+lbF.addEventListener('click',e=>{if(e.target.closest('.nb')||!(HS[lbF.dataset.hs]||[]).length)return;const c=lb.classList.toggle('clean');if(c){$$('.nb,.lg button',lb).forEach(b=>b.classList.remove('on'));lbF.querySelector('.im').classList.remove('spot');lbNote.textContent='Tap the photo to see the decor details.'}else{lbNote.textContent=lbNote.dataset.def;jingle(2)}});
+$('#lbP').addEventListener('click',()=>openLb(cur-1));$('#lbNx').addEventListener('click',()=>openLb(cur+1));
+lb.addEventListener('click',e=>{if(e.target===lb||e.target===lbS)closeLb()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')openLb(cur-1);if(e.key==='ArrowRight')openLb(cur+1)});
+let sx=null;lbS.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});lbS.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)openLb(cur+(dx<0?1:-1));sx=null});
+
+/* hero sleigh */
+const sl=$('.sleigh');
+function fly(){if(reduce)return;sl.classList.remove('fly');void sl.offsetWidth;sl.classList.add('fly');jingle(8)}
+sl.addEventListener('click',fly);setInterval(()=>{if(document.visibilityState==='visible'&&scrollY<innerHeight*.6)fly()},16000);
+
+/* photobooth: flash + draggable postcard */
+const card=$('#card');let cx0=0,cy0=0;
+function placeCard(x,y){card.style.transform=`translate(calc(-50% + ${x}px),calc(-50% + ${y}px)) rotate(-3deg)`}
+$('#cheese').addEventListener('click',e=>{const fl=$('#flash');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');shutter();confetti(e.clientX,e.clientY,120);
+ $$('#booth .shake').forEach((p,i)=>p.animate({translate:['0 0','0 -24px','0 0']},{duration:700,delay:i*90,easing:'cubic-bezier(.3,1.6,.5,1)'}));
+ setTimeout(()=>{cx0=0;cy0=0;card.classList.remove('flip','show');card.style.animation='';void card.offsetWidth;placeCard(0,0);card.classList.add('show');jingle(6)},380)});
+$('#cX').addEventListener('click',e=>{e.stopPropagation();card.classList.remove('show')});
+$('#cFlip').addEventListener('click',e=>{e.stopPropagation();card.classList.toggle('flip');pop()});
+{let on=false,sx,sy,moved=false;
+ card.addEventListener('pointerdown',e=>{if(e.target.closest('.tools'))return;on=true;moved=false;sx=e.clientX-cx0;sy=e.clientY-cy0;card.setPointerCapture(e.pointerId);card.classList.add('drag')});
+ card.addEventListener('pointermove',e=>{if(!on)return;cx0=e.clientX-sx;cy0=e.clientY-sy;if(Math.hypot(cx0,cy0)>4)moved=true;card.style.animation='none';placeCard(cx0,cy0)});
+ const up=()=>{if(!on)return;on=false;card.classList.remove('drag');if(!moved){card.classList.toggle('flip');pop()}};
+ card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up)}
+addEventListener('keydown',e=>{if(e.key==='Escape')card.classList.remove('show')});
+
+/* christmas run trail */
+const trail=$('#trail'),tsvg=trail.querySelector('svg'),pB=$('#tpBase'),pD=$('#tpDone'),gb=$('#gb');let L=0,stopAt=[];
+function drawTrail(){const tr=trail.getBoundingClientRect();tsvg.setAttribute('viewBox',`0 0 ${tr.width} ${tr.height}`);
+ const pts=$$('.stop',trail).sort((a,b)=>a.className.match(/s(\d)/)[1]-b.className.match(/s(\d)/)[1]).map(s=>{const r=s.querySelector('.ph').getBoundingClientRect();return[r.left-tr.left+r.width/2,r.top-tr.top+r.height/2]});
+ let d=`M${pts[0][0]} ${pts[0][1]}`;const segs=[d];
+ for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];d+=` C${c1[0]} ${c1[1]},${c2[0]} ${c2[1]},${p2[0]} ${p2[1]}`;segs.push(d)}
+ pB.setAttribute('d',d);pD.setAttribute('d',d);L=pD.getTotalLength();
+ const tmp=document.createElementNS('http://www.w3.org/2000/svg','path');tsvg.appendChild(tmp);stopAt=segs.map(s=>{tmp.setAttribute('d',s);return tmp.getTotalLength()});tmp.remove();
+ pD.style.strokeDasharray=L;onScroll()}
+const order=$$('.stop',trail).sort((a,b)=>a.className.match(/s(\d)/)[1]-b.className.match(/s(\d)/)[1]);
+gb.addEventListener('click',e=>{confetti(e.clientX,e.clientY,50);jingle(4)});
+
+/* scroll */
+const prog=$('#prog');let ticking=false;
+function onScroll(){const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+ if(L){const r=trail.getBoundingClientRect();const t=Math.min(1,Math.max(0,(innerHeight*.7-r.top)/(r.height*.95)));const len=L*t;pD.style.strokeDashoffset=L-len;
+  const p=pD.getPointAtLength(len);gb.style.left=p.x+'px';gb.style.top=p.y+'px';order.forEach((s,i)=>s.classList.toggle('lit',stopAt[i]<=len+2))}
+ ticking=false}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+
+/* closing mascots */
+$('.end .mascots').addEventListener('click',e=>{e.target.animate({rotate:['0deg','360deg']},{duration:800});jingle(6);confetti(e.clientX,e.clientY,50)});
+
+/* cursor sparkles (desktop only) */
+if(fine&&!reduce){let last=0;addEventListener('mousemove',e=>{const n=performance.now();if(n-last<45)return;last=n;spark(e.clientX,e.clientY,(Math.random()-.5)*30,20+Math.random()*30)},{passive:true})}
+
+/* snow */
+const cv=$('#snow'),cx=cv.getContext('2d');let W,H,flakes=[],wind=0,snowLvl=reduce?0:1;
+function rs(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio}rs();addEventListener('resize',rs);
+function mk(top){return{x:Math.random()*W,y:top?-10:Math.random()*H,r:(Math.random()*2.2+.8)*devicePixelRatio,s:Math.random()*.7+.35,o:Math.random()*6.3}}
+addEventListener('mousemove',e=>{wind=(e.clientX/innerWidth-.5)*1.4},{passive:true});
+const base=innerWidth<600?70:130;
+function snow(){cx.clearRect(0,0,W,H);if(snowLvl){const n=Math.floor(base*(snowLvl===2?2.5:1));while(flakes.length<n)flakes.push(mk(flakes.length>base*.5));
+ cx.fillStyle='rgba(255,255,255,.97)';cx.strokeStyle='rgba(176,110,80,.33)';cx.lineWidth=devicePixelRatio;
+ for(let i=0;i<flakes.length;i++){const f=flakes[i];f.o+=.01;f.y+=f.s*devicePixelRatio;f.x+=(Math.sin(f.o)*.4+wind)*devicePixelRatio;if(f.y>H+10||f.x<-20||f.x>W+20){if(flakes.length>n){flakes.splice(i,1);i--;continue}Object.assign(f,mk(true))}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill();cx.stroke()}}
+ requestAnimationFrame(snow)}
+requestAnimationFrame(snow);
+const bSn=$('#bSnow');bSn.setAttribute('aria-pressed',snowLvl>0);
+bSn.addEventListener('click',()=>{snowLvl=(snowLvl+1)%3;bSn.setAttribute('aria-pressed',snowLvl>0);bSn.textContent=snowLvl===2?'❄❄':'❄';bSn.title=['Snow off','Snow','Blizzard'][snowLvl];if(!snowLvl)flakes.length=0});
+
+/* loader */
+const crit=['a/cover.webp','a/bells.webp','a/sleigh.webp','a/garland.webp','a/star.webp','a/tree.webp','a/gifts.webp','a/border.webp'];
+let got=0;const bar=$('#lbar');
+function done(){if(document.body.classList.contains('ready'))return;$('#loader').classList.add('done');document.body.classList.add('ready');setTimeout(()=>{$$('#home .rv').forEach(e=>e.classList.add('in'));fly()},500)}
+crit.forEach(s=>{const i=new Image();i.onload=i.onerror=()=>{got++;bar.style.width=(got/crit.length*100)+'%';if(got===crit.length)setTimeout(done,300)};i.src=s});
+setTimeout(done,6000);
+addEventListener('load',()=>{drawTrail();reruns.forEach(r=>r())});
+setTimeout(drawTrail,800);
+}
+</script>
+</body>
+</html>
