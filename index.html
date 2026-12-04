@@ -211,6 +211,7 @@ button{font:inherit;color:inherit}
 .tp .ringf{position:absolute;width:40%;aspect-ratio:1;top:-34px;z-index:7}
 .tp .ringf.l{left:-14px}.tp .ringf.r{right:-14px}
 
+.tpz{display:flex;justify-content:center;gap:clamp(36px,7vw,110px);margin-top:18px}.tpz>div{width:clamp(140px,17vw,210px);text-align:center}.tpz .ph{aspect-ratio:1}.tpz p{font:700 clamp(14px,1.3vw,17px)/1.25 "Playfair Display";margin:16px 0 0;color:var(--ink)}.tpt{text-align:center;font-size:clamp(20px,2.2vw,28px);margin:46px 0 0;color:var(--ink)}
 /* christmas run trail */
 .trail{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(40px,7vh,70px) clamp(18px,3vw,40px);padding:10px 0 20px}
 .trail svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0;pointer-events:none}
@@ -425,19 +426,10 @@ button{font:inherit;color:inherit}
    <div class="pw" style="flex:1.5"><figure class="ph pol rv" data-img="counter" data-hs="counter" style="aspect-ratio:1337/753"><div class="im"><img src="a/counter.webp?v=1204b" alt="Counter with garland, Santa and snowman on the shelves"></div></figure></div>
    <div class="pw" style="flex:1"><figure class="ph arch rv" data-img="counter" data-hs="counter" style="aspect-ratio:3/3.4;--pos:40% 50%;--dl:.15s"><div class="im"><img src="a/counter.webp?v=1204b" alt="Arch view of the counter"></div></figure></div>
   </div>
- </div>
-</section>
-
-<!-- 8 TOUCHPOINTS -->
-<section class="slide" id="touch" data-name="Interior Touchpoints">
- <div class="wrap">
-  <h2 class="cap ttl sp">INTERIOR TOUCHPOINTS</h2>
-  <div class="tp">
-   <div class="pw"><figure class="ph pol tape rv" data-img="touch" data-hs="touch" style="aspect-ratio:3/3.3;--r:-2deg;--pos:14% 55%"><div class="im"><img src="a/touch.webp?v=1204b" alt="Coffee station corner"></div></figure>
-    <figure class="ph ringf l rv" data-img="touch" data-hs="touch" style="--pos:17% 32%;--z:3;--dl:.4s"><div class="im"><img src="a/touch.webp?v=1204b" alt="Santa on the shelf"></div></figure></div>
-   <div class="pw"><figure class="ph pol tape rv" data-img="touch" data-hs="touch" style="aspect-ratio:3/3.3;--r:-1deg;--pos:44% 50%;--dl:.12s"><div class="im"><img src="a/touch.webp?v=1204b" alt="Counter garland under the sign"></div></figure></div>
-   <div class="pw"><figure class="ph pol tape rv" data-img="touch" data-hs="touch" style="aspect-ratio:3/3.3;--r:2deg;--pos:80% 55%;--dl:.24s"><div class="im"><img src="a/touch.webp?v=1204b" alt="Paper tree and shelf gifts"></div></figure>
-    <figure class="ph ringf r rv" data-img="touch" data-hs="touch" style="--pos:64% 22%;--z:3;--dl:.5s"><div class="im"><img src="a/touch.webp?v=1204b" alt="Snowman and gift boxes on the shelf"></div></figure></div>
+  <h3 class="cap tpt rv">INTERIOR TOUCHPOINTS</h3>
+  <div class="tpz">
+   <div class="rv"><figure class="ph ringf" data-img="tp-santa"><div class="im"><img src="a/tp-santa.webp?v=1204c" alt="Santa on the shelf"></div></figure><p>Santa on the shelf</p></div>
+   <div class="rv" style="--dl:.15s"><figure class="ph ringf" data-img="tp-books"><div class="im"><img src="a/tp-books.webp?v=1204c" alt="Santa Claus book stack on the top shelf"></div></figure><p>Santa Claus book stack</p></div>
   </div>
  </div>
 </section>
@@ -539,7 +531,7 @@ pergola1:[[55,24,"Velvet swags","Deep burgundy velvet swagged across the pergola
 pergola2:[[85,25,"Candy cane","An oversized candy cane with a green bow."],[73,64,"Gingerbread wreath","A small wreath with a red bow and gingerbread ornaments."],[20,45,"Velvet swags","Burgundy velvet looped through the pergola beams."],[58,42,"Baubles","Green, red and gold baubles through the canopy."],[35,15,"Pampas plumes","Pampas grass woven into the greenery."],[44,55,"Snowflake hangings","White snowflakes hung on strings between the baubles."]],
 outer1:[[50,7,"Garland","A lit evergreen garland along the top of the wall."],[50,13,"Velvet swags","Burgundy velvet swagged under the garland."],[10,9,"Pampas plumes","Pampas grass at the corner of the garland."],[19,25,"Santa ornament","A hanging Santa figure."],[37,22,"Reindeer ornament","A gold reindeer ornament."],[53,23,"Stocking","A red-and-white stocking."],[31,21,"Candy canes","Candy canes hung with the baubles."],[23,46,"Wreath with velvet bow","A full wreath with a burgundy velvet bow."],[73,40,"Santa hat","The mascot gets a Santa hat for a festive cameo."],[64,26,"Snowflake hangings","White snowflakes and stars hung on strings along the wall."]],
 outer2:[[50,6,"Garland","A lit evergreen garland along the top of the wall."],[35,11,"Velvet swags","Burgundy velvet swagged under the garland."],[90,12,"Pampas and berries","Pampas plumes with red berries at the corner."],[14,26,"Candy canes","Candy canes hung between the ornaments."],[25,23,"Velvet bows","Burgundy velvet bows hung between the ornaments."],[40,31,"Board garland","A lit garland framing the board."],[40,52,"Mini gift boxes","A row of tiny wrapped gifts along the board."],[64,45,"Wreath with gold bow","A wreath finished with a champagne-gold bow."],[52,62,"Poinsettias","Red poinsettias planted into the greenery."],[68,24,"Snowflake hangings","White snowflakes and stars hung on strings along the wall."]],
-counter:[[30,66,"Felt bunting","A felt garland of stars, trees and baubles along the counter."],[17,31,"Santa on the shelf","A plush Santa perched among the jars."],[65,21,"Snowman","A small snowman tucked onto the top shelf."],[60,57,"Mini Christmas tree","A small decorated tree on the counter."]],
+counter:[[30,66,"Felt bunting","A felt garland of stars, trees and baubles along the counter."],[17,31,"Santa on the shelf","A plush Santa perched among the jars."],[65,20,"Santa Claus book stack","A stack of Christmas books topped with a little Santa on the top shelf."],[60,57,"Mini Christmas tree","A small decorated tree on the counter."]],
 touch:[[17,34,"Santa on the shelf","A plush Santa perched among the jars."],[50,38,"Garland under the sign","A berry-and-bauble garland running under the Kairo sign."],[64,22,"Snowman","A small snowman on the top shelf."],[74,32,"Gift boxes","Wrapped gifts styled on the shelves."],[57,63,"Paper tree","A white paper tree topped with a red bow."],[30,69,"Counter garland","A fairy-lit garland edging the counter."]],
 livingtree:[[72,55,"The living tree","A fully lit tree wrapped in burgundy velvet ribbon."],[72,28,"Star topper","A gold star crowning the tree."],[73,88,"Gifts under the tree","Red and gold parcels on a snowy skirt."],[83,87,"Lantern","A brass lantern with a candle beside the tree."],[35,18,"Facade garland","The evergreen garland continuing along the facade."]],
 booth1:[[20,50,"Velvet drape","Burgundy velvet thrown over the arch and pooling on the floor."],[48,22,"Welcome mirror","An arched 'Welcome To Kairo' mirror, the photo frame itself."],[80,32,"Festive florals","Evergreen, berries and a red bow on the side table."],[77,47,"Snowman figure","A little snowman beside a pillar candle."],[13,83,"Candles","Red pillar candles in glass at the base."],[78,70,"Velvet table","A side table draped in the same velvet."]],
