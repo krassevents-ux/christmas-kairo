@@ -64,7 +64,7 @@ button{font:inherit;color:inherit}
 .d-tree{left:-3vw;bottom:-1vh;width:clamp(78px,14vw,210px);transform-origin:50% 100%;cursor:pointer;transition:transform .5s,filter .5s}
 .d-gifts{right:-1vw;bottom:-1vh;width:clamp(70px,12vw,180px);cursor:pointer}
 .d-gifts.pop{animation:pop .6s}
-.d-border{left:0;right:0;bottom:0;height:clamp(40px,6.4vw,88px);background:url(a/border.webp) repeat-x bottom left/auto 100%;z-index:2;pointer-events:none}
+.d-border{left:0;right:0;bottom:0;height:clamp(40px,6.4vw,88px);background:url(a/border.webp?v=1204b) repeat-x bottom left/auto 100%;z-index:2;pointer-events:none}
 .d-seal{width:clamp(56px,7vw,96px);cursor:pointer;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
 .d-seal.stamp{animation:stamp .55s}
 .wig{transition:transform .35s cubic-bezier(.3,1.6,.5,1);cursor:pointer}
@@ -222,8 +222,8 @@ button{font:inherit;color:inherit}
 .stop.lit .num{background:var(--red);border-color:var(--gold);color:#FBF7F1;transform:scale(1.15)}
 .stop .lb2{display:block;margin-top:10px;font:700 clamp(12px,1.1vw,14px)/1.25 "Playfair Display";letter-spacing:.04em;color:var(--ink);text-decoration:none}
 .stop .lb2:hover{color:var(--red)}
-.s1{grid-area:1/1}.s2{grid-area:1/2}.s3{grid-area:1/3}.s4{grid-area:1/4}.s5{grid-area:2/4}.s6{grid-area:2/3}.s7{grid-area:2/2}.s8{grid-area:2/1}
-.s2,.s4,.s6,.s8{margin-top:26px}
+.s1{grid-area:1/1}.s2{grid-area:1/2}.s3{grid-area:1/3}.s4{grid-area:1/4}.s5{grid-area:2/4}.s6{grid-area:2/3}.s7{grid-area:2/2}
+.s2,.s4,.s6{margin-top:26px}
 .trail .gb{position:absolute;z-index:6;width:clamp(44px,4.6vw,64px);margin:-38px 0 0 -24px;left:0;top:0;cursor:pointer;pointer-events:auto}
 .trail .gb img{animation:waddle .5s ease-in-out infinite}
 @keyframes waddle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-5px)}}
@@ -272,8 +272,8 @@ button{font:inherit;color:inherit}
  .row{flex-direction:column;align-items:stretch}
  .row>.pw{width:100%;max-width:560px;margin:0 auto}
  .trail{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 22px}
- .s1{grid-area:1/1}.s2{grid-area:1/2}.s3{grid-area:2/2}.s4{grid-area:2/1}.s5{grid-area:3/1}.s6{grid-area:3/2}.s7{grid-area:4/2}.s8{grid-area:4/1}
- .s2,.s4,.s6,.s8{margin-top:0}.s2,.s3,.s6,.s7{margin-top:22px}
+ .s1{grid-area:1/1}.s2{grid-area:1/2}.s3{grid-area:2/2}.s4{grid-area:2/1}.s5{grid-area:3/1}.s6{grid-area:3/2}.s7{grid-area:4/1/4/3;max-width:50%;justify-self:center;width:100%}
+ .s2,.s4,.s6{margin-top:0}.s2,.s3,.s6,.s7{margin-top:22px}
  .tp{grid-template-columns:minmax(0,1fr);max-width:440px;margin:0 auto;gap:44px}
  .tp .ringf{width:34%}
 }
@@ -324,11 +324,11 @@ button{font:inherit;color:inherit}
    <p class="kick rv" style="--dl:.9s">CHRISTMAS DECOR CONCEPT<br>BY KRASS EVENTS &amp; CO.</p>
   </div>
   <div style="position:relative">
-   <figure class="ph arch cover rv" data-img="cover" style="--ts:.85;--dl:.4s;--pz:1.03"><div class="im"><img src="a/cover.webp" alt="Kairo facade dressed for Christmas"></div></figure>
-   <img class="d d-seal seal1 rv" src="a/seal.webp" alt="" style="--dl:1.3s">
+   <figure class="ph arch cover rv" data-img="cover" style="--ts:.85;--dl:.4s;--pz:1.03"><div class="im"><img src="a/cover.webp?v=1204b" alt="Kairo facade dressed for Christmas"></div></figure>
+   <img class="d d-seal seal1 rv" src="a/seal.webp?v=1204b" alt="" style="--dl:1.3s">
   </div>
  </div>
- <img class="d sleigh" src="a/sleigh.webp" alt="Santa's sleigh — tap to send it flying">
+ <img class="d sleigh" src="a/sleigh.webp?v=1204b" alt="Santa's sleigh — tap to send it flying">
  <a class="cue" href="#identity">SCROLL FOR DETAILS<i></i></a>
 </section>
 
@@ -346,10 +346,10 @@ button{font:inherit;color:inherit}
   </div>
   <div class="rv" style="--dl:.25s">
    <div class="tex">
-    <button class="on" style="background-image:url(a/tex-velvet.webp)"><span>Velvet drapes</span></button>
-    <button style="background-image:url(a/tex-foliage.webp)"><span>Evergreen foliage</span></button>
-    <button style="background-image:url(a/tex-tartan.webp)"><span>Tartan patterns</span></button>
-    <button style="background-image:url(a/tex-pampas.webp)"><span>Pampas grass</span></button>
+    <button class="on" style="background-image:url(a/tex-velvet.webp?v=1204b)"><span>Velvet drapes</span></button>
+    <button style="background-image:url(a/tex-foliage.webp?v=1204b)"><span>Evergreen foliage</span></button>
+    <button style="background-image:url(a/tex-tartan.webp?v=1204b)"><span>Tartan patterns</span></button>
+    <button style="background-image:url(a/tex-pampas.webp?v=1204b)"><span>Pampas grass</span></button>
    </div>
    <div class="chips">
     <button class="chip"><span class="f" style="background:#591212"></span><span class="b">Deep burgundy</span></button>
@@ -368,17 +368,17 @@ button{font:inherit;color:inherit}
   <div class="mline rv">
    <div class="mtrack">
     <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 8 Q 500 128 1020 8"/></svg>
-    <div class="mp" style="left:2%;top:13px"><span class="clip"></span><figure class="ph pol" data-img="mood2" style="aspect-ratio:1;--r:-3deg"><div class="im"><img src="a/mood2.webp" alt="Velvet swags and disco ball under the pergola"></div></figure></div>
-    <div class="mp" style="left:22%;top:30px"><span class="clip"></span><figure class="ph pol" data-img="mood4" style="aspect-ratio:1;--r:2deg;--pos:66% 50%"><div class="im"><img src="a/mood4.webp" alt="Disco snowman and velvet bow by the monolith"></div></figure></div>
-    <div class="mp" style="left:41.5%;top:36px"><span class="clip"></span><figure class="ph pol" data-img="facade" style="aspect-ratio:1;--r:-1.5deg;--pos:28% 40%"><div class="im"><img src="a/facade.webp" alt="Velvet bow and garland at the entrance"></div></figure></div>
-    <div class="mp" style="left:61%;top:30px"><span class="clip"></span><figure class="ph pol" data-img="mood3" style="aspect-ratio:1;--r:3deg;--pos:50% 40%"><div class="im"><img src="a/mood3.webp" alt="Gold mirror with velvet bow and cedar garland"></div></figure></div>
-    <div class="mp" style="left:80%;top:13px"><span class="clip"></span><figure class="ph pol" data-img="seat2" style="aspect-ratio:1;--r:-2deg"><div class="im"><img src="a/seat2.webp" alt="Tartan table with plush Santa"></div></figure></div>
+    <div class="mp" style="left:2%;top:13px"><span class="clip"></span><figure class="ph pol" data-img="mood2" style="aspect-ratio:1;--r:-3deg"><div class="im"><img src="a/mood2.webp?v=1204b" alt="Velvet swags and disco ball under the pergola"></div></figure></div>
+    <div class="mp" style="left:22%;top:30px"><span class="clip"></span><figure class="ph pol" data-img="mood4" style="aspect-ratio:1;--r:2deg;--pos:66% 50%"><div class="im"><img src="a/mood4.webp?v=1204b" alt="Disco snowman and velvet bow by the monolith"></div></figure></div>
+    <div class="mp" style="left:41.5%;top:36px"><span class="clip"></span><figure class="ph pol" data-img="facade" style="aspect-ratio:1;--r:-1.5deg;--pos:28% 40%"><div class="im"><img src="a/facade.webp?v=1204b" alt="Velvet bow and garland at the entrance"></div></figure></div>
+    <div class="mp" style="left:61%;top:30px"><span class="clip"></span><figure class="ph pol" data-img="mood3" style="aspect-ratio:1;--r:3deg;--pos:50% 40%"><div class="im"><img src="a/mood3.webp?v=1204b" alt="Gold mirror with velvet bow and cedar garland"></div></figure></div>
+    <div class="mp" style="left:80%;top:13px"><span class="clip"></span><figure class="ph pol" data-img="seat2" style="aspect-ratio:1;--r:-2deg"><div class="im"><img src="a/seat2.webp?v=1204b" alt="Tartan table with plush Santa"></div></figure></div>
    </div>
   </div>
   <p class="swipe">← SWIPE →</p>
   <div class="mood-side">
-   <img class="wig" src="a/letterbox.webp" alt="Letters to Santa postbox" draggable="false" style="--wr:-8deg">
-   <img class="wig" src="a/stamp-candy.webp" alt="Candy-cane stamp" draggable="false" style="--wr:10deg;width:clamp(40px,4.4vw,58px)">
+   <img class="wig" src="a/letterbox.webp?v=1204b" alt="Letters to Santa postbox" draggable="false" style="--wr:-8deg">
+   <img class="wig" src="a/stamp-candy.webp?v=1204b" alt="Candy-cane stamp" draggable="false" style="--wr:10deg;width:clamp(40px,4.4vw,58px)">
   </div>
  </div>
 </section>
@@ -388,7 +388,7 @@ button{font:inherit;color:inherit}
  <div class="wrap">
   <h2 class="cap ttl sp">First Hello:  The Facade</h2>
   <div class="pw" style="max-width:1000px;margin:0 auto">
-   <figure class="ph pol rv" data-img="facade" data-hs="facade" style="aspect-ratio:1719/915;--pz:1.03"><div class="im"><img src="a/facade.webp" alt="Kairo facade at night with garlands, velvet bow and gifts"></div></figure>
+   <figure class="ph pol rv" data-img="facade" data-hs="facade" style="aspect-ratio:1719/915;--pz:1.03"><div class="im"><img src="a/facade.webp?v=1204b" alt="Kairo facade at night with garlands, velvet bow and gifts"></div></figure>
   </div>
   <p class="tag rv">A WARM FIRST HELLO</p>
  </div>
@@ -399,8 +399,8 @@ button{font:inherit;color:inherit}
  <div class="wrap">
   <h2 class="cap ttl sp">PERGOLA CEILING: THE CHARM</h2>
   <div class="row">
-   <div class="pw" style="flex:1.4"><figure class="ph pol rv" data-img="pergola1" data-hs="pergola1" style="aspect-ratio:1752/919;--r:-1.5deg"><div class="im"><img src="a/pergola1.webp" alt="Pergola seating under velvet swags and hanging gifts"></div></figure></div>
-   <div class="pw" style="flex:1"><figure class="ph pol rv" data-img="pergola2" data-hs="pergola2" style="aspect-ratio:1052/970;--r:1.5deg;--dl:.15s"><div class="im"><img src="a/pergola2.webp" alt="Disco ball, gifts and velvet in the pergola"></div></figure></div>
+   <div class="pw" style="flex:1.4"><figure class="ph pol rv" data-img="pergola1" data-hs="pergola1" style="aspect-ratio:1752/919;--r:-1.5deg"><div class="im"><img src="a/pergola1.webp?v=1204b" alt="Pergola seating under velvet swags and hanging gifts"></div></figure></div>
+   <div class="pw" style="flex:1"><figure class="ph pol rv" data-img="pergola2" data-hs="pergola2" style="aspect-ratio:1052/970;--r:1.5deg;--dl:.15s"><div class="im"><img src="a/pergola2.webp?v=1204b" alt="Disco ball, gifts and velvet in the pergola"></div></figure></div>
   </div>
   <p class="tag rv" style="text-align:center">CLAY, LIGHT AND A LITTLE MAGIC UNDER THE PERGOLA</p>
  </div>
@@ -411,8 +411,8 @@ button{font:inherit;color:inherit}
  <div class="wrap">
   <h2 class="cap ttl sp">THE FACADE OUTERS</h2>
   <div class="row">
-   <div class="pw" style="flex:1"><figure class="ph pol tape rv" data-img="outer1" data-hs="outer1" style="aspect-ratio:966/624;--r:-1.5deg"><div class="im"><img src="a/outer1.webp" alt="Terracotta wall with wreath, garland and ornaments"></div></figure></div>
-   <div class="pw" style="flex:1.2"><figure class="ph pol tape rv" data-img="outer2" data-hs="outer2" style="aspect-ratio:1036/627;--r:1.5deg;--dl:.15s"><div class="im"><img src="a/outer2.webp" alt="Side facade with garland, bows and wreath"></div></figure></div>
+   <div class="pw" style="flex:1"><figure class="ph pol tape rv" data-img="outer1" data-hs="outer1" style="aspect-ratio:966/624;--r:-1.5deg"><div class="im"><img src="a/outer1.webp?v=1204b" alt="Terracotta wall with wreath, garland and ornaments"></div></figure></div>
+   <div class="pw" style="flex:1.2"><figure class="ph pol tape rv" data-img="outer2" data-hs="outer2" style="aspect-ratio:1036/627;--r:1.5deg;--dl:.15s"><div class="im"><img src="a/outer2.webp?v=1204b" alt="Side facade with garland, bows and wreath"></div></figure></div>
   </div>
  </div>
 </section>
@@ -422,8 +422,8 @@ button{font:inherit;color:inherit}
  <div class="wrap">
   <h2 class="cap ttl sp">INTERIOR COUNTER &amp; SHELVES</h2>
   <div class="row">
-   <div class="pw" style="flex:1.5"><figure class="ph pol rv" data-img="counter" data-hs="counter" style="aspect-ratio:1337/753"><div class="im"><img src="a/counter.webp" alt="Counter with garland, Santa and snowman on the shelves"></div></figure></div>
-   <div class="pw" style="flex:1"><figure class="ph arch rv" data-img="counter" data-hs="counter" style="aspect-ratio:3/3.4;--pos:40% 50%;--dl:.15s"><div class="im"><img src="a/counter.webp" alt="Arch view of the counter"></div></figure></div>
+   <div class="pw" style="flex:1.5"><figure class="ph pol rv" data-img="counter" data-hs="counter" style="aspect-ratio:1337/753"><div class="im"><img src="a/counter.webp?v=1204b" alt="Counter with garland, Santa and snowman on the shelves"></div></figure></div>
+   <div class="pw" style="flex:1"><figure class="ph arch rv" data-img="counter" data-hs="counter" style="aspect-ratio:3/3.4;--pos:40% 50%;--dl:.15s"><div class="im"><img src="a/counter.webp?v=1204b" alt="Arch view of the counter"></div></figure></div>
   </div>
  </div>
 </section>
@@ -433,11 +433,11 @@ button{font:inherit;color:inherit}
  <div class="wrap">
   <h2 class="cap ttl sp">INTERIOR TOUCHPOINTS</h2>
   <div class="tp">
-   <div class="pw"><figure class="ph pol tape rv" data-img="touch" data-hs="touch" style="aspect-ratio:3/3.3;--r:-2deg;--pos:14% 55%"><div class="im"><img src="a/touch.webp" alt="Coffee station corner"></div></figure>
-    <figure class="ph ringf l rv" data-img="touch" data-hs="touch" style="--pos:17% 32%;--z:3;--dl:.4s"><div class="im"><img src="a/touch.webp" alt="Santa on the shelf"></div></figure></div>
-   <div class="pw"><figure class="ph pol tape rv" data-img="touch" data-hs="touch" style="aspect-ratio:3/3.3;--r:-1deg;--pos:44% 50%;--dl:.12s"><div class="im"><img src="a/touch.webp" alt="Counter garland under the sign"></div></figure></div>
-   <div class="pw"><figure class="ph pol tape rv" data-img="touch" data-hs="touch" style="aspect-ratio:3/3.3;--r:2deg;--pos:80% 55%;--dl:.24s"><div class="im"><img src="a/touch.webp" alt="Paper tree and shelf gifts"></div></figure>
-    <figure class="ph ringf r rv" data-img="touch" data-hs="touch" style="--pos:64% 22%;--z:3;--dl:.5s"><div class="im"><img src="a/touch.webp" alt="Snowman and gift boxes on the shelf"></div></figure></div>
+   <div class="pw"><figure class="ph pol tape rv" data-img="touch" data-hs="touch" style="aspect-ratio:3/3.3;--r:-2deg;--pos:14% 55%"><div class="im"><img src="a/touch.webp?v=1204b" alt="Coffee station corner"></div></figure>
+    <figure class="ph ringf l rv" data-img="touch" data-hs="touch" style="--pos:17% 32%;--z:3;--dl:.4s"><div class="im"><img src="a/touch.webp?v=1204b" alt="Santa on the shelf"></div></figure></div>
+   <div class="pw"><figure class="ph pol tape rv" data-img="touch" data-hs="touch" style="aspect-ratio:3/3.3;--r:-1deg;--pos:44% 50%;--dl:.12s"><div class="im"><img src="a/touch.webp?v=1204b" alt="Counter garland under the sign"></div></figure></div>
+   <div class="pw"><figure class="ph pol tape rv" data-img="touch" data-hs="touch" style="aspect-ratio:3/3.3;--r:2deg;--pos:80% 55%;--dl:.24s"><div class="im"><img src="a/touch.webp?v=1204b" alt="Paper tree and shelf gifts"></div></figure>
+    <figure class="ph ringf r rv" data-img="touch" data-hs="touch" style="--pos:64% 22%;--z:3;--dl:.5s"><div class="im"><img src="a/touch.webp?v=1204b" alt="Snowman and gift boxes on the shelf"></div></figure></div>
   </div>
  </div>
 </section>
@@ -447,9 +447,9 @@ button{font:inherit;color:inherit}
  <div class="wrap">
   <h2 class="cap ttl sp">THE LIVING<br>CHRISTMAS TREE</h2>
   <div class="row">
-   <div class="pw" style="flex:1"><figure class="ph arch rv" data-img="livingtree" data-hs="livingtree" style="aspect-ratio:3/3.3;--pos:72% 50%"><div class="im"><img src="a/livingtree.webp" alt="Living Christmas tree with velvet ribbon and gifts"></div></figure></div>
-   <div class="pw" style="flex:1.2"><figure class="ph pol tape rv" data-img="livingtree" data-hs="livingtree" style="aspect-ratio:1672/941;--r:-2deg;--dl:.2s"><div class="im"><img src="a/livingtree.webp" alt="Facade corner with the living tree"></div></figure>
-    <img class="d d-seal" src="a/seal.webp" alt="" style="right:-10px;top:-30px;width:clamp(48px,5vw,72px);z-index:8"></div>
+   <div class="pw" style="flex:1"><figure class="ph arch rv" data-img="livingtree" data-hs="livingtree" style="aspect-ratio:3/3.3;--pos:72% 50%"><div class="im"><img src="a/livingtree.webp?v=1204b" alt="Living Christmas tree with velvet ribbon and gifts"></div></figure></div>
+   <div class="pw" style="flex:1.2"><figure class="ph pol tape rv" data-img="livingtree" data-hs="livingtree" style="aspect-ratio:1672/941;--r:-2deg;--dl:.2s"><div class="im"><img src="a/livingtree.webp?v=1204b" alt="Facade corner with the living tree"></div></figure>
+    <img class="d d-seal" src="a/seal.webp?v=1204b" alt="" style="right:-10px;top:-30px;width:clamp(48px,5vw,72px);z-index:8"></div>
   </div>
  </div>
 </section>
@@ -459,9 +459,9 @@ button{font:inherit;color:inherit}
  <div class="wrap">
   <h2 class="cap ttl sp">PHOTOBOOTH</h2>
   <div class="row">
-   <div class="pw" style="flex:1;max-width:430px"><figure class="ph arch rv shake" data-img="booth1" data-hs="booth1" style="aspect-ratio:761/1014"><div class="im"><img src="a/booth1.webp" alt="Velvet-draped arch reading Welcome To Kairo"></div></figure></div>
-   <div class="pw" style="flex:1;max-width:400px"><figure class="ph pol rv shake" data-img="booth2" data-hs="booth2" style="aspect-ratio:717/1076;--r:2deg;--dl:.15s"><div class="im"><img src="a/booth2.webp" alt="Garlanded frame photobooth with velvet drape"></div></figure>
-    <img class="d wig" src="a/envelopes.webp" alt="" style="right:-18px;top:-36px;width:clamp(70px,8vw,110px);z-index:8" draggable="false"></div>
+   <div class="pw" style="flex:1;max-width:430px"><figure class="ph arch rv shake" data-img="booth1" data-hs="booth1" style="aspect-ratio:761/1014"><div class="im"><img src="a/booth1.webp?v=1204b" alt="Velvet-draped arch reading Welcome To Kairo"></div></figure></div>
+   <div class="pw" style="flex:1;max-width:400px"><figure class="ph pol rv shake" data-img="booth2" data-hs="booth2" style="aspect-ratio:717/1076;--r:2deg;--dl:.15s"><div class="im"><img src="a/booth2.webp?v=1204b" alt="Garlanded frame photobooth with velvet drape"></div></figure>
+    <img class="d wig" src="a/envelopes.webp?v=1204b" alt="" style="right:-18px;top:-36px;width:clamp(70px,8vw,110px);z-index:8" draggable="false"></div>
   </div>
   <div style="text-align:center;margin-top:30px"><button class="cheese" id="cheese">SAY CHEESE!</button></div>
  </div>
@@ -472,9 +472,9 @@ button{font:inherit;color:inherit}
  <div class="wrap">
   <h2 class="cap ttl sp">OUTDOOR SEATING DECOR</h2>
   <div class="row">
-   <div class="pw" style="flex:1.2"><figure class="ph pol rv" data-img="seat1" data-hs="seat1" style="aspect-ratio:1670/941;--r:-1.5deg"><div class="im"><img src="a/seat1.webp" alt="Outdoor seating with disco snowman and velvet drapes"></div></figure></div>
-   <div class="pw" style="flex:.85"><figure class="ph arch rv" data-img="seat2" data-hs="seat2" style="aspect-ratio:3/3.5;--pos:55% 50%;--dl:.12s"><div class="im"><img src="a/seat2.webp" alt="Tartan table with plush Santa and reindeer"></div></figure></div>
-   <div class="pw" style="flex:1.2"><figure class="ph pol rv" data-img="seat3" data-hs="seat3" style="aspect-ratio:623/499;--r:1.5deg;--dl:.24s"><div class="im"><img src="a/seat3.webp" alt="Tables with mini trees and pinecones"></div></figure></div>
+   <div class="pw" style="flex:1.2"><figure class="ph pol rv" data-img="seat1" data-hs="seat1" style="aspect-ratio:1670/941;--r:-1.5deg"><div class="im"><img src="a/seat1.webp?v=1204b" alt="Outdoor seating with disco snowman and velvet drapes"></div></figure></div>
+   <div class="pw" style="flex:.85"><figure class="ph arch rv" data-img="seat2" data-hs="seat2" style="aspect-ratio:3/3.5;--pos:55% 50%;--dl:.12s"><div class="im"><img src="a/seat2.webp?v=1204b" alt="Tartan table with plush Santa and reindeer"></div></figure></div>
+   <div class="pw" style="flex:1.2"><figure class="ph pol rv" data-img="seat3" data-hs="seat3" style="aspect-ratio:623/499;--r:1.5deg;--dl:.24s"><div class="im"><img src="a/seat3.webp?v=1204b" alt="Tables with mini trees and pinecones"></div></figure></div>
   </div>
   <p class="tag rv" style="color:#6B7A4B;text-align:center">SMALL DETAILS, HELD CLOSE</p>
  </div>
@@ -486,15 +486,14 @@ button{font:inherit;color:inherit}
   <h2 class="cap ttl sp">KAIRO’S CHRISTMAS RUN</h2>
   <div class="trail" id="trail">
    <svg aria-hidden="true"><path class="base" id="tpBase"/><path class="done" id="tpDone"/></svg>
-   <div class="stop s1"><span class="num">1</span><figure class="ph pol" data-img="facade" data-hs="facade" data-noinl style="--r:-2deg"><div class="im"><img src="a/facade.webp" alt="Entry: the facade"></div></figure><a class="lb2" href="#facade">FIRST HELLO: THE FACADE</a></div>
-   <div class="stop s2"><span class="num">2</span><figure class="ph pol" data-img="outer1" data-hs="outer1" data-noinl style="--r:2deg"><div class="im"><img src="a/outer1.webp" alt="The facade outers"></div></figure><a class="lb2" href="#outers">THE FACADE OUTERS</a></div>
-   <div class="stop s3"><span class="num">3</span><figure class="ph pol" data-img="livingtree" data-hs="livingtree" data-noinl style="--r:-1deg;--pos:72% 50%"><div class="im"><img src="a/livingtree.webp" alt="The living Christmas tree"></div></figure><a class="lb2" href="#tree">THE LIVING CHRISTMAS TREE</a></div>
-   <div class="stop s4"><span class="num">4</span><figure class="ph pol" data-img="booth1" data-hs="booth1" data-noinl style="--r:2deg;--pos:50% 30%"><div class="im"><img src="a/booth1.webp" alt="Photobooth"></div></figure><a class="lb2" href="#booth">PHOTOBOOTH</a></div>
-   <div class="stop s5"><span class="num">5</span><figure class="ph pol" data-img="pergola2" data-hs="pergola2" data-noinl style="--r:-2deg"><div class="im"><img src="a/pergola2.webp" alt="Pergola ceiling"></div></figure><a class="lb2" href="#pergola">PERGOLA CEILING: THE CHARM</a></div>
-   <div class="stop s6"><span class="num">6</span><figure class="ph pol" data-img="seat2" data-hs="seat2" data-noinl style="--r:1.5deg"><div class="im"><img src="a/seat2.webp" alt="Outdoor seating"></div></figure><a class="lb2" href="#seating">OUTDOOR SEATING DECOR</a></div>
-   <div class="stop s7"><span class="num">7</span><figure class="ph pol" data-img="counter" data-hs="counter" data-noinl style="--r:-1.5deg"><div class="im"><img src="a/counter.webp" alt="Interior counter"></div></figure><a class="lb2" href="#counter">INTERIOR COUNTER &amp; SHELVES</a></div>
-   <div class="stop s8"><span class="num">8</span><figure class="ph pol" data-img="touch" data-hs="touch" data-noinl style="--r:2deg;--pos:17% 32%;--z:1.8"><div class="im"><img src="a/touch.webp" alt="Interior touchpoints"></div></figure><a class="lb2" href="#touch">INTERIOR TOUCHPOINTS</a></div>
-   <div class="gb" id="gb" title="Catch me!"><img src="a/gingerbread.webp" alt="Gingerbread man walking the trail"></div>
+   <div class="stop s1"><span class="num">1</span><figure class="ph pol" data-img="facade" data-hs="facade" data-noinl style="--r:-2deg"><div class="im"><img src="a/facade.webp?v=1204b" alt="Entry: the facade"></div></figure><a class="lb2" href="#facade">FIRST HELLO: THE FACADE</a></div>
+   <div class="stop s2"><span class="num">2</span><figure class="ph pol" data-img="outer1" data-hs="outer1" data-noinl style="--r:2deg"><div class="im"><img src="a/outer1.webp?v=1204b" alt="The facade outers"></div></figure><a class="lb2" href="#outers">THE FACADE OUTERS</a></div>
+   <div class="stop s3"><span class="num">3</span><figure class="ph pol" data-img="livingtree" data-hs="livingtree" data-noinl style="--r:-1deg;--pos:72% 50%"><div class="im"><img src="a/livingtree.webp?v=1204b" alt="The living Christmas tree"></div></figure><a class="lb2" href="#tree">THE LIVING CHRISTMAS TREE</a></div>
+   <div class="stop s4"><span class="num">4</span><figure class="ph pol" data-img="booth1" data-hs="booth1" data-noinl style="--r:2deg;--pos:50% 30%"><div class="im"><img src="a/booth1.webp?v=1204b" alt="Photobooth"></div></figure><a class="lb2" href="#booth">PHOTOBOOTH</a></div>
+   <div class="stop s5"><span class="num">5</span><figure class="ph pol" data-img="pergola2" data-hs="pergola2" data-noinl style="--r:-2deg"><div class="im"><img src="a/pergola2.webp?v=1204b" alt="Pergola ceiling"></div></figure><a class="lb2" href="#pergola">PERGOLA CEILING: THE CHARM</a></div>
+   <div class="stop s6"><span class="num">6</span><figure class="ph pol" data-img="seat1" data-hs="seat1" data-noinl style="--r:1.5deg"><div class="im"><img src="a/seat1.webp?v=1204b" alt="Outdoor seating"></div></figure><a class="lb2" href="#seating">OUTDOOR SEATING DECOR</a></div>
+   <div class="stop s7"><span class="num">7</span><figure class="ph pol" data-img="counter" data-hs="counter" data-noinl style="--r:-1.5deg"><div class="im"><img src="a/counter.webp?v=1204b" alt="Interior counter"></div></figure><a class="lb2" href="#counter">INTERIOR COUNTER &amp; SHELVES</a></div>
+   <div class="gb" id="gb" title="Catch me!"><img src="a/gingerbread.webp?v=1204b" alt="Gingerbread man walking the trail"></div>
   </div>
  </div>
 </section>
@@ -506,9 +505,9 @@ button{font:inherit;color:inherit}
    <h2 class="sp">Good Food,<br>Merrier Days</h2>
    <p class="ty rv" style="--dl:.4s">THANK YOU,<br>KRASS EVENTS &amp; CO.</p>
    <p class="tel rv" style="--dl:.55s"><a href="tel:+917534907155">+91 7534907155</a>/ <a href="tel:+919924680500">+91 9924680500</a></p>
-   <img class="mascots" src="a/mascots.webp" alt="Kairo mascots dancing" draggable="false">
+   <img class="mascots" src="a/mascots.webp?v=1204b" alt="Kairo mascots dancing" draggable="false">
   </div>
-  <figure class="ph arch rv" data-img="closing"><div class="im"><img src="a/closing.webp" alt="Disco snowman, letterbox and velvet drapes outdoors"></div></figure>
+  <figure class="ph arch rv" data-img="closing"><div class="im"><img src="a/closing.webp?v=1204b" alt="Disco snowman, letterbox and velvet drapes outdoors"></div></figure>
  </div>
 </section>
 </main>
@@ -517,10 +516,10 @@ button{font:inherit;color:inherit}
 <div id="card" role="dialog" aria-label="Postcard from Kairo">
  <div class="tools"><button id="cFlip" aria-label="Flip postcard" title="Flip">↻</button><button id="cX" aria-label="Close postcard" title="Close">✕</button></div>
  <div class="inner">
-  <div class="face front"><img src="a/booth2.webp" alt=""><div class="gr script">Merry Christmas!</div></div>
+  <div class="face front"><img src="a/booth2.webp?v=1204b" alt=""><div class="gr script">Merry Christmas!</div></div>
   <div class="face back">
    <div class="msg"><div class="script">Greetings from Kairo</div><p>Good food, merrier days and a little magic under the pergola.</p></div>
-   <div class="ad"><img class="stp" src="a/stamp-candy.webp" alt=""><img class="pm" src="a/seal.webp" alt=""><i>To: You</i><i>Kairo Café</i><i>With love, Krass Events &amp; Co.</i></div>
+   <div class="ad"><img class="stp" src="a/stamp-candy.webp?v=1204b" alt=""><img class="pm" src="a/seal.webp?v=1204b" alt=""><i>To: You</i><i>Kairo Café</i><i>With love, Krass Events &amp; Co.</i></div>
   </div>
  </div>
 </div>
@@ -577,9 +576,9 @@ function cf(){c2.clearRect(0,0,cc.width,cc.height);bits=bits.filter(b=>b.l<160&&
 
 /* recurring decor */
 $$('.slide').forEach(s=>{
- const g=document.createElement('div');g.className='d d-garland';g.innerHTML='<img src="a/garland.webp" alt=""><img src="a/garland.webp" alt=""><img src="a/garland.webp" alt="">';s.appendChild(g);
+ const g=document.createElement('div');g.className='d d-garland';g.innerHTML='<img src="a/garland.webp?v=1204b" alt=""><img src="a/garland.webp?v=1204b" alt=""><img src="a/garland.webp?v=1204b" alt="">';s.appendChild(g);
  const add=(cls,src,alt)=>{const im=document.createElement('img');im.className='d '+cls;im.src=src;im.alt=alt||'';im.draggable=false;s.appendChild(im);return im};
- add('d-bells','a/bells.webp','Jingle bells');add('d-star','a/star.webp','');add('d-tree','a/tree.webp','');add('d-gifts','a/gifts.webp','Gift stack');
+ add('d-bells','a/bells.webp?v=1204b','Jingle bells');add('d-star','a/star.webp?v=1204b','');add('d-tree','a/tree.webp?v=1204b','');add('d-gifts','a/gifts.webp?v=1204b','Gift stack');
  const b=document.createElement('div');b.className='d d-border';s.appendChild(b);
 });
 $$('.d-bells').forEach(b=>{b.addEventListener('mouseenter',()=>jingle());b.addEventListener('click',()=>{b.classList.remove('jing');void b.offsetWidth;b.classList.add('jing');jingle(10)})});
@@ -744,7 +743,7 @@ const bSn=$('#bSnow');bSn.setAttribute('aria-pressed',snowLvl>0);
 bSn.addEventListener('click',()=>{snowLvl=(snowLvl+1)%3;bSn.setAttribute('aria-pressed',snowLvl>0);bSn.textContent=snowLvl===2?'❄❄':'❄';bSn.title=['Snow off','Snow','Blizzard'][snowLvl];if(!snowLvl)flakes.length=0});
 
 /* loader */
-const crit=['a/cover.webp','a/bells.webp','a/sleigh.webp','a/garland.webp','a/star.webp','a/tree.webp','a/gifts.webp','a/border.webp'];
+const crit=['a/cover.webp?v=1204b','a/bells.webp?v=1204b','a/sleigh.webp?v=1204b','a/garland.webp?v=1204b','a/star.webp?v=1204b','a/tree.webp?v=1204b','a/gifts.webp?v=1204b','a/border.webp?v=1204b'];
 let got=0;const bar=$('#lbar');
 function done(){if(document.body.classList.contains('ready'))return;$('#loader').classList.add('done');document.body.classList.add('ready');setTimeout(()=>{$$('#home .rv').forEach(e=>e.classList.add('in'));fly()},500)}
 crit.forEach(s=>{const i=new Image();i.onload=i.onerror=()=>{got++;bar.style.width=(got/crit.length*100)+'%';if(got===crit.length)setTimeout(done,300)};i.src=s});
